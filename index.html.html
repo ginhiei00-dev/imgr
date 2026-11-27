@@ -1,0 +1,3601 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="luxury">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Image Studio — Compress, Resize, Crop, Convert, PDF, Watermark, Edit & Blur Face</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    :root, [data-theme="luxury"] {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-alt: #1b202c;
+      --border: #2c3344;
+      --text: #f8fafc;
+      --muted: #a1a8b8;
+      --accent: #d4af37;
+      --accent-hover: #e5c158;
+      --accent-text: #0b0d12;
+      --secondary: #f8fafc;
+      --secondary-text: #0b0d12;
+      --zip-bg: #f8fafc;
+      --zip-hover: #e2e8f0;
+      --zip-text: #0b0d12;
+      --stage-bg: #090b0f;
+      --drop-hover-bg: rgba(212, 175, 55, 0.08);
+    }
+
+    [data-theme="blue-gold"] {
+      --bg: #071326;
+      --surface: #0e1e38;
+      --surface-alt: #15294b;
+      --border: #243f6e;
+      --text: #f8fafc;
+      --muted: #9fb3d9;
+      --accent: #eab308;
+      --accent-hover: #facc15;
+      --accent-text: #071326;
+      --secondary: #38bdf8;
+      --secondary-text: #071326;
+      --zip-bg: #f8fafc;
+      --zip-hover: #e2e8f0;
+      --zip-text: #071326;
+      --stage-bg: #050d1a;
+      --drop-hover-bg: rgba(234, 179, 8, 0.1);
+    }
+
+    [data-theme="red-white"] {
+      --bg: #fff5f5;
+      --surface: #ffffff;
+      --surface-alt: #ffe4e6;
+      --border: #fecdd3;
+      --text: #4c0519;
+      --muted: #881337;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-text: #ffffff;
+      --secondary: #fb7185;
+      --secondary-text: #4c0519;
+      --zip-bg: #9f1239;
+      --zip-hover: #881337;
+      --zip-text: #ffffff;
+      --stage-bg: #881337;
+      --drop-hover-bg: #ffe4e6;
+    }
+
+    [data-theme="purple-orchid"] {
+      --bg: #12091d;
+      --surface: #1d102e;
+      --surface-alt: #281640;
+      --border: #4a2975;
+      --text: #faf5ff;
+      --muted: #e9d5ff;
+      --accent: #eab308;
+      --accent-hover: #facc15;
+      --accent-text: #12091d;
+      --secondary: #e879f9;
+      --secondary-text: #12091d;
+      --zip-bg: #d8b4fe;
+      --zip-hover: #c084fc;
+      --zip-text: #12091d;
+      --stage-bg: #0b0512;
+      --drop-hover-bg: rgba(234, 179, 8, 0.1);
+    }
+
+    [data-theme="autumn"] {
+      --bg: #1b120c;
+      --surface: #271a12;
+      --surface-alt: #332217;
+      --border: #4d3322;
+      --text: #fef3c7;
+      --muted: #d6b89c;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-text: #fff7ed;
+      --secondary: #d97706;
+      --secondary-text: #1b120c;
+      --zip-bg: #f59e0b;
+      --zip-hover: #d97706;
+      --zip-text: #1b120c;
+      --stage-bg: #120b07;
+      --drop-hover-bg: rgba(234, 88, 12, 0.12);
+    }
+
+    [data-theme="winter"] {
+      --bg: #eef6ff;
+      --surface: #ffffff;
+      --surface-alt: #e0f2fe;
+      --border: #bae6fd;
+      --text: #0c4a6e;
+      --muted: #0369a1;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-text: #ffffff;
+      --secondary: #7dd3fc;
+      --secondary-text: #0c4a6e;
+      --zip-bg: #0369a1;
+      --zip-hover: #075985;
+      --zip-text: #ffffff;
+      --stage-bg: #0f172a;
+      --drop-hover-bg: #e0f2fe;
+    }
+
+    [data-theme="summer"] {
+      --bg: #fffbeb;
+      --surface: #ffffff;
+      --surface-alt: #fef3c7;
+      --border: #fde68a;
+      --text: #1e293b;
+      --muted: #92400e;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-text: #1e293b;
+      --secondary: #06b6d4;
+      --secondary-text: #ffffff;
+      --zip-bg: #0891b2;
+      --zip-hover: #0e7490;
+      --zip-text: #ffffff;
+      --stage-bg: #164e63;
+      --drop-hover-bg: #fef3c7;
+    }
+
+    [data-theme="spring"] {
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --surface-alt: #dcfce7;
+      --border: #bbf7d0;
+      --text: #14532d;
+      --muted: #166534;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --accent-text: #052e16;
+      --secondary: #f472b6;
+      --secondary-text: #ffffff;
+      --zip-bg: #15803d;
+      --zip-hover: #166534;
+      --zip-text: #ffffff;
+      --stage-bg: #14532d;
+      --drop-hover-bg: #dcfce7;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+      overflow-x: hidden;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      overflow-x: auto;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 100%;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .brand span { color: var(--accent); }
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+      height: 100%;
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-alt); }
+    .nav-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .theme-picker select {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .page {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .header-box {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .header-box h1 { margin: 0 0 6px; font-size: 26px; color: var(--text); }
+    .header-box p { margin: 0; color: var(--muted); font-size: 14px; }
+    .dropzone {
+      background: var(--surface);
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 34px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--drop-hover-bg);
+    }
+    .drop-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .workspace {
+      display: none;
+      grid-template-columns: 1fr 355px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+    .canvas-card, .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .canvas-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .thumb-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .thumb-stage {
+      position: relative;
+      height: 135px;
+      background: var(--stage-bg);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .thumb-stage canvas {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+    .thumb-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .thumb-badge.loading {
+      background: rgba(245, 158, 11, 0.18);
+      color: #f59e0b;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .thumb-badge.done {
+      background: var(--secondary);
+      color: var(--secondary-text);
+      border-color: var(--accent);
+    }
+    .thumb-meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .thumb-dl {
+      background: var(--secondary);
+      color: var(--secondary-text);
+      border: none;
+      border-radius: 6px;
+      padding: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .thumb-dl:disabled { opacity: 0.4; cursor: not-allowed; }
+    .stack-stage-wrap {
+      background: var(--stage-bg);
+      border-radius: 10px;
+      min-height: 360px;
+      max-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .stack-box {
+      position: relative;
+      display: inline-block;
+      user-select: none;
+      touch-action: none;
+    }
+    .stack-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      border-radius: 4px;
+    }
+    .stack-top-img {
+      position: relative;
+      display: block;
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .crop-box {
+      position: absolute;
+      border: 2px solid var(--accent);
+      background: rgba(212, 175, 55, 0.16);
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.52);
+      cursor: move;
+      z-index: 10;
+      touch-action: none;
+    }
+    .handle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--secondary);
+      border: 2px solid var(--accent);
+      border-radius: 2px;
+      z-index: 11;
+      touch-action: none;
+    }
+    .handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
+    .handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
+    .handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+    .handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+    .wm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .wm-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wm-stage {
+      position: relative;
+      width: 100%;
+      min-height: 185px;
+      background: var(--stage-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+    .wm-base-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .wm-draggable {
+      position: absolute;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      z-index: 12;
+      line-height: 1.1;
+      white-space: nowrap;
+      border: 1px dashed rgba(255, 255, 255, 0.55);
+      padding: 4px 7px;
+      border-radius: 4px;
+    }
+    .wm-draggable:active { cursor: grabbing; }
+    .wm-draggable img {
+      display: block;
+      pointer-events: none;
+      max-width: 100%;
+      height: auto;
+    }
+    .editor-shell {
+      display: none;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .editor-shell.no-rail {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 720px) {
+      .editor-shell { grid-template-columns: 1fr; }
+    }
+    .editor-left-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .tool-rail-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tool-rail-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tool-rail-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .editor-center-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .editor-stage-viewport {
+      position: relative;
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 390px;
+      max-height: 540px;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      user-select: none;
+      touch-action: none;
+    }
+    .editor-zoom-wrap {
+      position: relative;
+      display: inline-block;
+      transform-origin: center center;
+      touch-action: none;
+    }
+    .editor-main-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+    }
+    .overlay-layer-box {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      position: absolute;
+      border: 2px dashed rgba(255, 255, 255, 0.65);
+      background: transparent;
+      cursor: move;
+      z-index: 15;
+      touch-action: none;
+      user-select: none;
+      overflow: visible;
+    }
+    .overlay-layer-box.blur-box {
+      border: 2px dashed var(--accent);
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+    .overlay-layer-box.selected {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.65);
+    }
+    .overlay-resize-handle {
+      position: absolute;
+      right: -7px;
+      bottom: -7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: var(--secondary);
+      border: 2px solid var(--accent);
+      cursor: nwse-resize;
+      z-index: 16;
+      display: none;
+      touch-action: none;
+    }
+    .overlay-layer-box.selected .overlay-resize-handle,
+    .overlay-layer-box.blur-box .overlay-resize-handle {
+      display: block;
+    }
+    .blur-tag {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      background: rgba(0, 0, 0, 0.68);
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
+      letter-spacing: 0.4px;
+    }
+    .editor-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    .mini-action-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-action-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .mini-action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .panel-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .field-group { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input[type="number"], input[type="text"], input[type="color"], input[type="range"], input[type="file"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    input[type="color"] { padding: 3px; height: 38px; cursor: pointer; }
+    input[type="range"] { padding: 4px 0; border: none; background: transparent; accent-color: var(--accent); }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .check-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hint-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .selected-layer-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .selected-layer-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .blur-list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .blur-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .blur-list-item.active {
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-zip {
+      width: 100%;
+      background: var(--zip-bg);
+      color: var(--zip-text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-zip:hover { background: var(--zip-hover); }
+    .btn-zip:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-pdf {
+      width: 100%;
+      background: var(--secondary);
+      color: var(--secondary-text);
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: none;
+    }
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 18px;
+    }
+
+    /* Mobile & Tablet Responsive Enhancements (Desktop > 960px remains untouched) */
+    @media (max-width: 768px) {
+      .topbar {
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 12px 0;
+        gap: 6px;
+        overflow: visible;
+      }
+      .nav-left {
+        display: contents;
+      }
+      .topbar-row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .brand {
+        font-size: 17px;
+      }
+      .theme-picker label {
+        display: none;
+      }
+      .theme-picker select {
+        padding: 5px 8px;
+        font-size: 12px;
+        max-width: 165px;
+      }
+      .nav-tabs {
+        width: 100%;
+        height: 40px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 4px;
+        border-top: 1px solid var(--border);
+      }
+      .nav-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-tab {
+        padding: 0 11px;
+        font-size: 11px;
+        flex-shrink: 0;
+      }
+      .page {
+        margin: 12px auto;
+        padding: 0 10px;
+      }
+      .header-box {
+        margin-bottom: 12px;
+      }
+      .header-box h1 {
+        font-size: 21px;
+      }
+      .header-box p {
+        font-size: 12.5px;
+      }
+      .dropzone {
+        padding: 26px 14px;
+      }
+      .drop-btn {
+        width: 100%;
+        max-width: 260px;
+        padding: 13px 20px;
+      }
+      .canvas-card, .panel-card {
+        padding: 12px;
+        border-radius: 12px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+      }
+      .wm-grid {
+        grid-template-columns: 1fr;
+      }
+      .stack-stage-wrap,
+      .editor-stage-viewport {
+        min-height: 270px;
+        max-height: 60vh;
+        padding: 12px;
+      }
+      .stack-top-img,
+      .editor-main-canvas {
+        max-height: 52vh;
+      }
+      .editor-left-rail {
+        flex-direction: row;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 6px;
+        gap: 6px;
+      }
+      .editor-left-rail::-webkit-scrollbar {
+        display: none;
+      }
+      .tool-rail-btn {
+        flex-shrink: 0;
+        padding: 9px 12px;
+        font-size: 11px;
+      }
+      /* Larger touch handles for fingers on mobile */
+      .handle {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+      }
+      .handle.nw { top: -10px; left: -10px; }
+      .handle.ne { top: -10px; right: -10px; }
+      .handle.sw { bottom: -10px; left: -10px; }
+      .handle.se { bottom: -10px; right: -10px; }
+      .overlay-resize-handle {
+        width: 22px;
+        height: 22px;
+        right: -9px;
+        bottom: -9px;
+        border-radius: 5px;
+      }
+      input[type="number"],
+      input[type="text"],
+      select {
+        font-size: 16px;
+        min-height: 40px;
+      }
+      input[type="range"] {
+        height: 28px;
+      }
+      .mini-action-btn,
+      .btn-ghost {
+        min-height: 36px;
+        padding: 7px 11px;
+      }
+      .btn-primary,
+      .btn-zip,
+      .btn-pdf {
+        min-height: 46px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-row-top">
+      <div class="brand">IMAGE<span>STUDIO</span></div>
+      <div class="theme-picker" id="mobileThemeMount">
+        <label for="themeSelect" style="margin: 0;">Theme:</label>
+        <select id="themeSelect">
+          <option value="luxury" selected>Luxury (Black / Gold / White)</option>
+          <option value="blue-gold">Blue &amp; Gold</option>
+          <option value="red-white">Red &amp; White</option>
+          <option value="purple-orchid">Purple / Orchid / Gold</option>
+          <option value="autumn">Autumn</option>
+          <option value="winter">Winter</option>
+          <option value="summer">Summer</option>
+          <option value="spring">Spring</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="nav-left">
+      <div class="nav-tabs" id="navTabsBar">
+        <button class="nav-tab active" data-mode="compress">COMPRESS IMAGE</button>
+        <button class="nav-tab" data-mode="resize">RESIZE IMAGE</button>
+        <button class="nav-tab" data-mode="crop">CROP IMAGE</button>
+        <button class="nav-tab" data-mode="convert">CONVERT IMAGE</button>
+        <button class="nav-tab" data-mode="pdf">CONVERT TO PDF</button>
+        <button class="nav-tab" data-mode="watermark">WATERMARK IMAGE</button>
+        <button class="nav-tab" data-mode="edit">EDIT IMAGE</button>
+        <button class="nav-tab" data-mode="blur">BLUR FACE</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="header-box">
+      <h1 id="heroTitle">Compress IMAGE</h1>
+      <p id="heroDesc">Reduce image size cleanly — supports WEBP, JPG, and PNG outputs</p>
+    </div>
+
+    <div id="dropzone" class="dropzone">
+      <div class="drop-btn">Select images</div>
+      <div style="font-size: 13px; color: var(--muted);">or drop multiple images here (PNG, JPG, WEBP, GIF, BMP, SVG)</div>
+      <input id="fileInput" type="file" accept="image/*" multiple hidden />
+    </div>
+
+    <div id="workspace" class="workspace">
+      <div class="canvas-card">
+        <div class="canvas-toolbar">
+          <span id="canvasInfo">0 images</span>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <select id="editImageSelector" style="display: none; width: auto; padding: 5px 8px; font-size: 12px;"></select>
+            <button id="addMoreBtn" class="btn-ghost" type="button">Add more</button>
+            <button id="clearAllBtn" class="btn-ghost" type="button">Clear all</button>
+          </div>
+        </div>
+
+        <div id="galleryView" class="gallery-grid"></div>
+
+        <div id="cropStackView" class="stack-stage-wrap" style="display: none;">
+          <div id="stackBox" class="stack-box">
+            <img id="stackTopImg" class="stack-top-img" alt="Stacked preview" />
+            <div id="cropBox" class="crop-box">
+              <div class="handle nw" data-handle="nw"></div>
+              <div class="handle ne" data-handle="ne"></div>
+              <div class="handle sw" data-handle="sw"></div>
+              <div class="handle se" data-handle="se"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="watermarkGridView" class="wm-grid" style="display: none;"></div>
+
+        <div id="editShellView" class="editor-shell">
+          <div id="editorLeftRail" class="editor-left-rail">
+            <button class="tool-rail-btn active" data-etool="pointer" type="button">POINTER</button>
+            <button class="tool-rail-btn" data-etool="resize" type="button">RESIZE</button>
+            <button class="tool-rail-btn" data-etool="crop" type="button">CROP</button>
+            <button class="tool-rail-btn" data-etool="transform" type="button">TRANSFORM</button>
+            <button class="tool-rail-btn" data-etool="draw" type="button">DRAW</button>
+            <button class="tool-rail-btn" data-etool="text" type="button">TEXT</button>
+            <button class="tool-rail-btn" data-etool="corners" type="button">CORNERS</button>
+            <button class="tool-rail-btn" data-etool="open" type="button">OPEN IMAGE</button>
+          </div>
+
+          <div class="editor-center-col">
+            <div id="editorViewport" class="editor-stage-viewport">
+              <div id="editorZoomWrap" class="editor-zoom-wrap">
+                <canvas id="editorMainCanvas" class="editor-main-canvas"></canvas>
+                <div id="editorLayersContainer"></div>
+                <div id="editorCropBox" class="crop-box" style="display: none;">
+                  <div class="handle nw" data-ehandle="nw"></div>
+                  <div class="handle ne" data-ehandle="ne"></div>
+                  <div class="handle sw" data-ehandle="sw"></div>
+                  <div class="handle se" data-ehandle="se"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="editor-bottom-bar">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button id="undoBtn" class="mini-action-btn" type="button" disabled>Undo</button>
+                <button id="redoBtn" class="mini-action-btn" type="button" disabled>Redo</button>
+              </div>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <button id="zoomOutBtn" class="mini-action-btn" type="button">-</button>
+                <span id="zoomLabel">Zoom 100%</span>
+                <button id="zoomInBtn" class="mini-action-btn" type="button">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel-card">
+        <h2 id="panelTitle" class="panel-title">Compress options</h2>
+
+        <div id="compressPanel">
+          <div class="field-group">
+            <label for="compressFormat">Output format</label>
+            <select id="compressFormat">
+              <option value="image/webp" data-ext="webp">WEBP (60%–90% smaller)</option>
+              <option value="image/jpeg" data-ext="jpg">JPG (60%–90% smaller)</option>
+              <option value="image/png" data-ext="png">PNG (Standard output)</option>
+            </select>
+          </div>
+
+          <div id="reductionSliderGroup" class="field-group">
+            <label for="targetReduction">Target reduction (WEBP/JPG): <span id="reductionVal">75%</span></label>
+            <input id="targetReduction" type="range" min="60" max="90" value="75" />
+          </div>
+
+          <div class="field-group">
+            <label for="maxDimInput">Max width or height (px, optional)</label>
+            <input id="maxDimInput" type="number" min="200" placeholder="e.g. 1600 (keeps ratio)" />
+          </div>
+
+          <div id="compressHint" class="hint-box">
+            WEBP &amp; JPG target 60%–90% reduction. PNG uses clean standard export without color quantization.
+          </div>
+        </div>
+
+        <div id="convertFormatGroup" class="field-group" style="display: none;">
+          <label for="outFormat">Output format</label>
+          <select id="outFormat">
+            <option value="image/webp" data-ext="webp">WEBP</option>
+            <option value="image/jpeg" data-ext="jpg">JPG</option>
+            <option value="image/png" data-ext="png">PNG</option>
+          </select>
+        </div>
+
+        <div id="pdfPanel" style="display: none;">
+          <div class="field-group">
+            <label for="pdfQuality">PDF image quality</label>
+            <select id="pdfQuality">
+              <option value="0.92">High quality</option>
+              <option value="0.80">Balanced (smaller PDF)</option>
+              <option value="0.65">Compact PDF</option>
+            </select>
+          </div>
+          <div class="hint-box">
+            Each image will be placed on its own page inside one combined PDF file ready to download.
+          </div>
+        </div>
+
+        <div id="watermarkPanel" style="display: none;">
+          <div class="field-group">
+            <label for="wmMode">Watermark type</label>
+            <select id="wmMode">
+              <option value="text">Text watermark</option>
+              <option value="image">Image watermark</option>
+            </select>
+          </div>
+
+          <div id="wmTextFields">
+            <div class="field-group">
+              <label for="wmText">Watermark text</label>
+              <input id="wmText" type="text" value="Watermark" placeholder="Enter watermark text" />
+            </div>
+            <div class="two-col">
+              <div class="field-group">
+                <label for="wmSize">Text size: <span id="wmSizeVal">28px</span></label>
+                <input id="wmSize" type="range" min="12" max="120" value="28" />
+              </div>
+              <div class="field-group">
+                <label for="wmColor">Text color</label>
+                <input id="wmColor" type="color" value="#ffffff" />
+              </div>
+            </div>
+          </div>
+
+          <div id="wmImageFields" style="display: none;">
+            <div class="field-group">
+              <label for="wmImageInput">Watermark image</label>
+              <input id="wmImageInput" type="file" accept="image/*" />
+            </div>
+            <div class="field-group">
+              <label for="wmScale">Watermark image size: <span id="wmScaleVal">25%</span></label>
+              <input id="wmScale" type="range" min="8" max="60" value="25" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="wmOpacity">Opacity: <span id="wmOpacityVal">75%</span></label>
+            <input id="wmOpacity" type="range" min="15" max="100" value="75" />
+          </div>
+
+          <div class="field-group">
+            <label for="wmPresetPos">Quick position (8 directions + center)</label>
+            <select id="wmPresetPos">
+              <option value="custom" selected>Custom (Drag freely)</option>
+              <option value="top-left">Top Left</option>
+              <option value="top-center">Top</option>
+              <option value="top-right">Top Right</option>
+              <option value="middle-left">Left</option>
+              <option value="center">Center</option>
+              <option value="middle-right">Right</option>
+              <option value="bottom-left">Bottom Left</option>
+              <option value="bottom-center">Bottom</option>
+              <option value="bottom-right">Bottom Right</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="blurFacePanel" style="display: none;">
+          <div class="field-group">
+            <label for="newBlurStrength">Blur intensity: <span id="newBlurStrengthVal">18px</span></label>
+            <input id="newBlurStrength" type="range" min="4" max="60" value="18" />
+          </div>
+          <div class="two-col">
+            <div class="field-group">
+              <label for="newBlurW">Box width (px)</label>
+              <input id="newBlurW" type="number" min="20" value="140" />
+            </div>
+            <div class="field-group">
+              <label for="newBlurH">Box height (px)</label>
+              <input id="newBlurH" type="number" min="20" value="140" />
+            </div>
+          </div>
+          <button id="addBlurBoxBtn" class="btn-ghost" style="width: 100%; padding: 9px; font-weight: 800; border-color: var(--accent);" type="button">+ Add Blur Box</button>
+
+          <div id="selectedBlurControls" class="selected-layer-card" style="display: none; margin-top: 10px;">
+            <div id="selectedBlurLabel" class="selected-layer-title">Selected Blur Box</div>
+            <div class="field-group">
+              <label for="selBlurStrength">Selected blur strength: <span id="selBlurStrengthVal">18px</span></label>
+              <input id="selBlurStrength" type="range" min="4" max="60" value="18" />
+            </div>
+            <div class="field-group">
+              <label for="selBlurSize">Box size scale: <span id="selBlurSizeVal">100%</span></label>
+              <input id="selBlurSize" type="range" min="20" max="350" value="100" />
+            </div>
+            <button id="deleteSelectedBlurBtn" class="mini-action-btn" style="width: 100%; background: rgba(225, 29, 72, 0.2); border-color: #e11d48;" type="button">Delete Selected Blur</button>
+          </div>
+
+          <div id="blurBoxesList" class="blur-list-box"></div>
+        </div>
+
+        <div id="editOptionsPanel" style="display: none;">
+          <div id="selectedLayerControls" class="selected-layer-card" style="display: none;">
+            <div id="selectedLayerLabel" class="selected-layer-title">Selected Item</div>
+            <div class="field-group">
+              <label for="selLayerSize">Size scale: <span id="selLayerSizeVal">100%</span></label>
+              <input id="selLayerSize" type="range" min="12" max="400" value="100" />
+            </div>
+            <div class="two-col" style="margin-bottom: 8px;">
+              <button id="selRotLeftBtn" class="mini-action-btn" type="button">Rotate -90°</button>
+              <button id="selRotRightBtn" class="mini-action-btn" type="button">Rotate +90°</button>
+            </div>
+            <div class="two-col" style="margin-bottom: 8px;">
+              <button id="selFlipHBtn" class="mini-action-btn" type="button">Flip H</button>
+              <button id="selFlipVBtn" class="mini-action-btn" type="button">Flip V</button>
+            </div>
+            <button id="selDeleteBtn" class="mini-action-btn" style="width: 100%; background: rgba(225, 29, 72, 0.2); border-color: #e11d48;" type="button">Delete Selected</button>
+          </div>
+
+          <div id="etoolPointerBox">
+            <div class="hint-box">
+              Tap or click any text or added image to select it — drag it freely, drag its corner handle or slider to resize, or delete it.
+            </div>
+          </div>
+
+          <div id="etoolResizeBox" style="display: none;">
+            <div class="two-col">
+              <div class="field-group">
+                <label for="editResW">Width (px)</label>
+                <input id="editResW" type="number" min="1" />
+              </div>
+              <div class="field-group">
+                <label for="editResH">Height (px)</label>
+                <input id="editResH" type="number" min="1" />
+              </div>
+            </div>
+            <div class="check-line">
+              <input id="editMaintainRatio" type="checkbox" checked />
+              <label for="editMaintainRatio" style="margin: 0;">Maintain aspect ratio</label>
+            </div>
+            <button id="applyEditResizeBtn" class="btn-ghost" style="width: 100%; padding: 9px;" type="button">Apply Resize</button>
+          </div>
+
+          <div id="etoolCropBox" style="display: none;">
+            <div class="hint-box">
+              Drag the crop frame on the image and tap Apply Crop.
+            </div>
+            <button id="applyEditCropBtn" class="btn-ghost" style="width: 100%; padding: 9px;" type="button">Apply Crop</button>
+          </div>
+
+          <div id="etoolTransformBox" style="display: none;">
+            <div class="hint-box">
+              Transforms the entire image together with everything drawn/placed on it.
+            </div>
+            <div class="two-col" style="margin-bottom: 8px;">
+              <button id="rotLeftBtn" class="btn-ghost" type="button">Rotate -90°</button>
+              <button id="rotRightBtn" class="btn-ghost" type="button">Rotate +90°</button>
+            </div>
+            <div class="two-col">
+              <button id="flipHBtn" class="btn-ghost" type="button">Flip Horizontal</button>
+              <button id="flipVBtn" class="btn-ghost" type="button">Flip Vertical</button>
+            </div>
+          </div>
+
+          <div id="etoolDrawBox" style="display: none;">
+            <div class="two-col">
+              <div class="field-group">
+                <label for="drawColor">Brush color</label>
+                <input id="drawColor" type="color" value="#f43f5e" />
+              </div>
+              <div class="field-group">
+                <label for="drawSize">Brush size: <span id="drawSizeVal">6px</span></label>
+                <input id="drawSize" type="range" min="1" max="48" value="6" />
+              </div>
+            </div>
+          </div>
+
+          <div id="etoolTextBox" style="display: none;">
+            <div class="field-group">
+              <label for="editAddTextInput">Text content</label>
+              <input id="editAddTextInput" type="text" value="Text" />
+            </div>
+            <div class="two-col">
+              <div class="field-group">
+                <label for="editAddTextSize">Font size (px)</label>
+                <input id="editAddTextSize" type="number" min="12" max="200" value="36" />
+              </div>
+              <div class="field-group">
+                <label for="editAddTextColor">Color</label>
+                <input id="editAddTextColor" type="color" value="#ffffff" />
+              </div>
+            </div>
+            <button id="addTextLayerBtn" class="btn-ghost" style="width: 100%; padding: 9px;" type="button">Add Text</button>
+          </div>
+
+          <div id="etoolCornersBox" style="display: none;">
+            <div class="field-group">
+              <label for="cornerRadiusRange">Corner smoothing (px): <span id="cornerRadiusVal">24px</span></label>
+              <input id="cornerRadiusRange" type="range" min="0" max="240" value="24" />
+            </div>
+            <button id="applyCornersBtn" class="btn-ghost" style="width: 100%; padding: 9px;" type="button">Apply Smooth Corners</button>
+          </div>
+
+          <div id="etoolOpenBox" style="display: none;">
+            <div class="field-group">
+              <label for="openOverlayInput">Open image onto canvas</label>
+              <input id="openOverlayInput" type="file" accept="image/*" />
+            </div>
+            <div class="hint-box">
+              Add one or more images — drag each freely, resize by dragging its corner handle, or select it to rotate/flip/remove.
+            </div>
+          </div>
+        </div>
+
+        <div id="resizePanel" style="display: none;">
+          <div class="two-col">
+            <div class="field-group">
+              <label for="resizeW">Width (px)</label>
+              <input id="resizeW" type="number" min="1" />
+            </div>
+            <div class="field-group">
+              <label for="resizeH">Height (px)</label>
+              <input id="resizeH" type="number" min="1" />
+            </div>
+          </div>
+          <div class="check-line">
+            <input id="maintainRatio" type="checkbox" checked />
+            <label for="maintainRatio" style="margin: 0;">Maintain aspect ratio</label>
+          </div>
+        </div>
+
+        <div id="cropPanel" style="display: none;">
+          <div class="field-group">
+            <label for="cropRatio">Aspect ratio</label>
+            <select id="cropRatio">
+              <option value="free">Free (4 corners drag)</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="16:9">16:9</option>
+              <option value="4:3">4:3</option>
+              <option value="9:16">9:16</option>
+            </select>
+          </div>
+          <div class="two-col">
+            <div class="field-group">
+              <label for="cropW">Width (px)</label>
+              <input id="cropW" type="number" min="1" />
+            </div>
+            <div class="field-group">
+              <label for="cropH">Height (px)</label>
+              <input id="cropH" type="number" min="1" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="field-group">
+              <label for="cropX">Position X (px)</label>
+              <input id="cropX" type="number" min="0" />
+            </div>
+            <div class="field-group">
+              <label for="cropY">Position Y (px)</label>
+              <input id="cropY" type="number" min="0" />
+            </div>
+          </div>
+        </div>
+
+        <button id="actionBtn" class="btn-primary" type="button">Compress</button>
+        <button id="pdfDlBtn" class="btn-pdf" type="button">Download PDF</button>
+        <button id="zipAllBtn" class="btn-zip" type="button" disabled>Download ZIP</button>
+        <div id="statusMsg" class="status-msg"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const themeSelect = document.getElementById("themeSelect");
+    const topbar = document.querySelector(".topbar");
+    const topbarRowTop = document.querySelector(".topbar-row-top");
+    const navLeft = document.querySelector(".nav-left");
+    const mobileThemeMount = document.getElementById("mobileThemeMount");
+    const tabs = document.querySelectorAll(".nav-tab");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroDesc = document.getElementById("heroDesc");
+    const panelTitle = document.getElementById("panelTitle");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const workspace = document.getElementById("workspace");
+    const canvasInfo = document.getElementById("canvasInfo");
+    const editImageSelector = document.getElementById("editImageSelector");
+    const addMoreBtn = document.getElementById("addMoreBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const galleryView = document.getElementById("galleryView");
+    const cropStackView = document.getElementById("cropStackView");
+    const stackBox = document.getElementById("stackBox");
+    const stackTopImg = document.getElementById("stackTopImg");
+    const cropBox = document.getElementById("cropBox");
+    const watermarkGridView = document.getElementById("watermarkGridView");
+    const editShellView = document.getElementById("editShellView");
+    const editorLeftRail = document.getElementById("editorLeftRail");
+    const editorViewport = document.getElementById("editorViewport");
+    const editorZoomWrap = document.getElementById("editorZoomWrap");
+    const editorMainCanvas = document.getElementById("editorMainCanvas");
+    const editorLayersContainer = document.getElementById("editorLayersContainer");
+    const editorCropBox = document.getElementById("editorCropBox");
+    const undoBtn = document.getElementById("undoBtn");
+    const redoBtn = document.getElementById("redoBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomLabel = document.getElementById("zoomLabel");
+
+    const compressPanel = document.getElementById("compressPanel");
+    const targetReduction = document.getElementById("targetReduction");
+    const reductionVal = document.getElementById("reductionVal");
+    const reductionSliderGroup = document.getElementById("reductionSliderGroup");
+    const compressFormat = document.getElementById("compressFormat");
+    const maxDimInput = document.getElementById("maxDimInput");
+    const convertFormatGroup = document.getElementById("convertFormatGroup");
+    const outFormat = document.getElementById("outFormat");
+    const pdfPanel = document.getElementById("pdfPanel");
+    const pdfQuality = document.getElementById("pdfQuality");
+    const watermarkPanel = document.getElementById("watermarkPanel");
+    const wmMode = document.getElementById("wmMode");
+    const wmTextFields = document.getElementById("wmTextFields");
+    const wmImageFields = document.getElementById("wmImageFields");
+    const wmImageInput = document.getElementById("wmImageInput");
+    const wmScale = document.getElementById("wmScale");
+    const wmScaleVal = document.getElementById("wmScaleVal");
+    const wmText = document.getElementById("wmText");
+    const wmSize = document.getElementById("wmSize");
+    const wmSizeVal = document.getElementById("wmSizeVal");
+    const wmColor = document.getElementById("wmColor");
+    const wmOpacity = document.getElementById("wmOpacity");
+    const wmOpacityVal = document.getElementById("wmOpacityVal");
+    const wmPresetPos = document.getElementById("wmPresetPos");
+
+    const blurFacePanel = document.getElementById("blurFacePanel");
+    const newBlurStrength = document.getElementById("newBlurStrength");
+    const newBlurStrengthVal = document.getElementById("newBlurStrengthVal");
+    const newBlurW = document.getElementById("newBlurW");
+    const newBlurH = document.getElementById("newBlurH");
+    const addBlurBoxBtn = document.getElementById("addBlurBoxBtn");
+    const selectedBlurControls = document.getElementById("selectedBlurControls");
+    const selectedBlurLabel = document.getElementById("selectedBlurLabel");
+    const selBlurStrength = document.getElementById("selBlurStrength");
+    const selBlurStrengthVal = document.getElementById("selBlurStrengthVal");
+    const selBlurSize = document.getElementById("selBlurSize");
+    const selBlurSizeVal = document.getElementById("selBlurSizeVal");
+    const deleteSelectedBlurBtn = document.getElementById("deleteSelectedBlurBtn");
+    const blurBoxesList = document.getElementById("blurBoxesList");
+
+    const editOptionsPanel = document.getElementById("editOptionsPanel");
+    const selectedLayerControls = document.getElementById("selectedLayerControls");
+    const selectedLayerLabel = document.getElementById("selectedLayerLabel");
+    const selLayerSize = document.getElementById("selLayerSize");
+    const selLayerSizeVal = document.getElementById("selLayerSizeVal");
+    const selRotLeftBtn = document.getElementById("selRotLeftBtn");
+    const selRotRightBtn = document.getElementById("selRotRightBtn");
+    const selFlipHBtn = document.getElementById("selFlipHBtn");
+    const selFlipVBtn = document.getElementById("selFlipVBtn");
+    const selDeleteBtn = document.getElementById("selDeleteBtn");
+
+    const editResW = document.getElementById("editResW");
+    const editResH = document.getElementById("editResH");
+    const editMaintainRatio = document.getElementById("editMaintainRatio");
+    const applyEditResizeBtn = document.getElementById("applyEditResizeBtn");
+    const applyEditCropBtn = document.getElementById("applyEditCropBtn");
+    const rotLeftBtn = document.getElementById("rotLeftBtn");
+    const rotRightBtn = document.getElementById("rotRightBtn");
+    const flipHBtn = document.getElementById("flipHBtn");
+    const flipVBtn = document.getElementById("flipVBtn");
+    const drawColor = document.getElementById("drawColor");
+    const drawSize = document.getElementById("drawSize");
+    const drawSizeVal = document.getElementById("drawSizeVal");
+    const editAddTextInput = document.getElementById("editAddTextInput");
+    const editAddTextSize = document.getElementById("editAddTextSize");
+    const editAddTextColor = document.getElementById("editAddTextColor");
+    const addTextLayerBtn = document.getElementById("addTextLayerBtn");
+    const cornerRadiusRange = document.getElementById("cornerRadiusRange");
+    const cornerRadiusVal = document.getElementById("cornerRadiusVal");
+    const applyCornersBtn = document.getElementById("applyCornersBtn");
+    const openOverlayInput = document.getElementById("openOverlayInput");
+
+    const resizePanel = document.getElementById("resizePanel");
+    const resizeW = document.getElementById("resizeW");
+    const resizeH = document.getElementById("resizeH");
+    const maintainRatio = document.getElementById("maintainRatio");
+    const cropPanel = document.getElementById("cropPanel");
+    const cropRatio = document.getElementById("cropRatio");
+    const cropW = document.getElementById("cropW");
+    const cropH = document.getElementById("cropH");
+    const cropX = document.getElementById("cropX");
+    const cropY = document.getElementById("cropY");
+    const actionBtn = document.getElementById("actionBtn");
+    const pdfDlBtn = document.getElementById("pdfDlBtn");
+    const zipAllBtn = document.getElementById("zipAllBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    // Keep exact single-row desktop topbar layout on screens > 768px
+    function syncTopbarPlacement() {
+      if (window.innerWidth > 768) {
+        if (mobileThemeMount.parentElement !== topbar) {
+          topbar.appendChild(mobileThemeMount);
+        }
+        if (topbarRowTop.firstElementChild) {
+          navLeft.insertBefore(topbarRowTop.firstElementChild, navLeft.firstChild);
+        }
+      } else {
+        const brandEl = document.querySelector(".brand");
+        if (brandEl && brandEl.parentElement !== topbarRowTop) {
+          topbarRowTop.insertBefore(brandEl, topbarRowTop.firstChild);
+        }
+        if (mobileThemeMount.parentElement !== topbarRowTop) {
+          topbarRowTop.appendChild(mobileThemeMount);
+        }
+      }
+    }
+    syncTopbarPlacement();
+    window.addEventListener("resize", syncTopbarPlacement);
+
+    let mode = "compress";
+    let items = [];
+    let activeRatio = 1;
+    let cropRect = { x: 20, y: 20, w: 120, h: 120 };
+    let dragInfo = null;
+    let generatedPdfBlob = null;
+    let generatedPdfUrl = null;
+    let watermarkImg = null;
+    let watermarkImgUrl = null;
+    let wmRel = { x: 0.5, y: 0.5 };
+    let wmDrag = null;
+
+    // EDIT & BLUR FACE state
+    let editIndex = 0;
+    let editTool = "pointer";
+    let editZoom = 1;
+    let undoStack = [];
+    let redoStack = [];
+    let isDrawing = false;
+    let lastDrawPt = null;
+    let editCropRect = { x: 20, y: 20, w: 120, h: 120 };
+    let editCropDrag = null;
+    let editLayers = [];
+    let selectedLayerId = null;
+    let layerDragState = null;
+
+    themeSelect.addEventListener("change", () => {
+      document.documentElement.setAttribute("data-theme", themeSelect.value);
+    });
+
+    const modeConfig = {
+      compress: {
+        title: "Compress IMAGE",
+        desc: "Reduce image size cleanly — supports WEBP, JPG, and PNG outputs",
+        panel: "Compress options",
+        btn: "Compress"
+      },
+      resize: {
+        title: "Resize IMAGE",
+        desc: "All images appear on canvas with actual dimensions — set size once to apply to all",
+        panel: "Resize options",
+        btn: "Resize"
+      },
+      crop: {
+        title: "Crop IMAGE",
+        desc: "Drag from any corner on the image to set the crop region and apply to all images",
+        panel: "Crop options",
+        btn: "Crop All"
+      },
+      convert: {
+        title: "Convert IMAGE",
+        desc: "Convert single or bulk images between WEBP, JPG, and PNG",
+        panel: "Convert options",
+        btn: "Convert"
+      },
+      pdf: {
+        title: "Convert to PDF",
+        desc: "Combine one or multiple images into a single clean PDF document",
+        panel: "PDF options",
+        btn: "Convert to PDF"
+      },
+      watermark: {
+        title: "Watermark IMAGE",
+        desc: "Drag text or image watermark freely or pick from 8 directions + center across all images",
+        panel: "Watermark options",
+        btn: "Apply Watermark"
+      },
+      edit: {
+        title: "EDIT IMAGE",
+        desc: "Edit directly on your image — move & resize layers, transform, crop, draw & smooth corners",
+        panel: "Editor options",
+        btn: "Save Edited Image"
+      },
+      blur: {
+        title: "BLUR FACE",
+        desc: "Add multiple blur boxes, drag freely, resize by corner or slider, and control blur intensity",
+        panel: "Blur face options",
+        btn: "Save Blurred Image"
+      }
+    };
+
+    targetReduction.addEventListener("input", () => {
+      reductionVal.textContent = targetReduction.value + "%";
+    });
+
+    wmOpacity.addEventListener("input", () => {
+      wmOpacityVal.textContent = wmOpacity.value + "%";
+      updateWatermarkOverlays();
+    });
+
+    wmSize.addEventListener("input", () => {
+      wmSizeVal.textContent = wmSize.value + "px";
+      wmPresetPos.value = "custom";
+      updateWatermarkOverlays();
+    });
+
+    wmText.addEventListener("input", () => {
+      updateWatermarkOverlays();
+    });
+
+    wmColor.addEventListener("input", () => {
+      updateWatermarkOverlays();
+    });
+
+    wmScale.addEventListener("input", () => {
+      wmScaleVal.textContent = wmScale.value + "%";
+      wmPresetPos.value = "custom";
+      updateWatermarkOverlays();
+    });
+
+    const presetCoordsMap = {
+      "top-left": { x: 0, y: 0 },
+      "top-center": { x: 0.5, y: 0 },
+      "top-right": { x: 1, y: 0 },
+      "middle-left": { x: 0, y: 0.5 },
+      "center": { x: 0.5, y: 0.5 },
+      "middle-right": { x: 1, y: 0.5 },
+      "bottom-left": { x: 0, y: 1 },
+      "bottom-center": { x: 0.5, y: 1 },
+      "bottom-right": { x: 1, y: 1 }
+    };
+
+    wmPresetPos.addEventListener("change", () => {
+      const p = presetCoordsMap[wmPresetPos.value];
+      if (p) {
+        wmRel = { x: p.x, y: p.y };
+        updateWatermarkOverlays();
+      }
+    });
+
+    wmMode.addEventListener("change", () => {
+      const isImg = wmMode.value === "image";
+      wmTextFields.style.display = isImg ? "none" : "block";
+      wmImageFields.style.display = isImg ? "block" : "none";
+      updateWatermarkOverlays();
+    });
+
+    function autoFitWatermarkScaleToFirstItem() {
+      if (!watermarkImg || !items.length) return;
+      const base = items[0];
+      const maxAllowedW = Math.max(40, Math.round(base.origW * 0.45));
+      const maxAllowedH = Math.max(40, Math.round(base.origH * 0.45));
+      const lw = watermarkImg.naturalWidth || watermarkImg.width || 100;
+      const lh = watermarkImg.naturalHeight || watermarkImg.height || 100;
+
+      if (lw > maxAllowedW || lh > maxAllowedH) {
+        const fitRatio = Math.min(maxAllowedW / lw, maxAllowedH / lh);
+        const pct = Math.max(8, Math.min(60, Math.round(fitRatio * 100)));
+        wmScale.value = pct;
+        wmScaleVal.textContent = pct + "%";
+      }
+    }
+
+    wmImageInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (watermarkImgUrl) URL.revokeObjectURL(watermarkImgUrl);
+      watermarkImgUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        watermarkImg = img;
+        autoFitWatermarkScaleToFirstItem();
+        updateWatermarkOverlays();
+        statusMsg.textContent = `Watermark image ready: ${file.name}`;
+      };
+      img.src = watermarkImgUrl;
+    });
+
+    compressFormat.addEventListener("change", () => {
+      reductionSliderGroup.style.display = compressFormat.value === "image/png" ? "none" : "block";
+    });
+
+    function formatKb(bytes) {
+      if (!bytes) return "0 KB";
+      if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    }
+
+    function resetPdfResult() {
+      if (generatedPdfUrl) URL.revokeObjectURL(generatedPdfUrl);
+      generatedPdfBlob = null;
+      generatedPdfUrl = null;
+      pdfDlBtn.style.display = "none";
+    }
+
+    function isCanvasEditorMode(m) {
+      return m === "edit" || m === "blur";
+    }
+
+    function switchMode(nextMode) {
+      mode = nextMode;
+      tabs.forEach((t) => {
+        const isAct = t.dataset.mode === mode;
+        t.classList.toggle("active", isAct);
+        if (isAct && window.innerWidth <= 768) {
+          t.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+      heroTitle.textContent = modeConfig[mode].title;
+      heroDesc.textContent = modeConfig[mode].desc;
+      panelTitle.textContent = modeConfig[mode].panel;
+      actionBtn.textContent = modeConfig[mode].btn;
+
+      compressPanel.style.display = mode === "compress" ? "block" : "none";
+      convertFormatGroup.style.display = mode === "convert" ? "block" : "none";
+      pdfPanel.style.display = mode === "pdf" ? "block" : "none";
+      watermarkPanel.style.display = mode === "watermark" ? "block" : "none";
+      editOptionsPanel.style.display = mode === "edit" ? "block" : "none";
+      blurFacePanel.style.display = mode === "blur" ? "block" : "none";
+      resizePanel.style.display = mode === "resize" ? "block" : "none";
+      cropPanel.style.display = mode === "crop" ? "block" : "none";
+
+      addMoreBtn.style.display = isCanvasEditorMode(mode) ? "none" : "inline-block";
+      editImageSelector.style.display = isCanvasEditorMode(mode) && items.length > 0 ? "inline-block" : "none";
+
+      resetPdfResult();
+      zipAllBtn.disabled = true;
+      statusMsg.textContent = "";
+      renderWorkspace();
+    }
+
+    tabs.forEach((tab) => tab.addEventListener("click", () => switchMode(tab.dataset.mode)));
+    dropzone.addEventListener("click", () => fileInput.click());
+    addMoreBtn.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      addFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener("change", (e) => {
+      addFiles(e.target.files);
+      fileInput.value = "";
+    });
+
+    function readImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          resolve({
+            file,
+            url,
+            img,
+            origSize: file.size,
+            origW: img.naturalWidth || img.width,
+            origH: img.naturalHeight || img.height,
+            outW: img.naturalWidth || img.width,
+            outH: img.naturalHeight || img.height,
+            status: "Ready",
+            resultBlob: null,
+            resultUrl: null,
+            resultName: null
+          });
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("Invalid image"));
+        };
+        img.src = url;
+      });
+    }
+
+    async function addFiles(fileList) {
+      const valid = Array.from(fileList).filter((f) =>
+        f.type.startsWith("image/") || /\.(webp|avif|bmp|svg|gif|png|jpe?g)$/i.test(f.name)
+      );
+      if (!valid.length) return;
+
+      for (const f of valid) {
+        try {
+          items.push(await readImageFile(f));
+        } catch (_) {}
+      }
+      if (!items.length) return;
+
+      if (!resizeW.value) {
+        resizeW.value = items[0].origW;
+        resizeH.value = items[0].origH;
+        activeRatio = items[0].origW / items[0].origH;
+      }
+
+      if (watermarkImg) {
+        autoFitWatermarkScaleToFirstItem();
+      }
+
+      refreshEditSelector();
+      dropzone.style.display = "none";
+      workspace.style.display = "grid";
+      zipAllBtn.disabled = true;
+      resetPdfResult();
+      statusMsg.textContent = "";
+      renderWorkspace();
+    }
+
+    function refreshEditSelector() {
+      editImageSelector.innerHTML = "";
+      items.forEach((it, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${idx + 1}: ${it.file.name}`;
+        editImageSelector.appendChild(opt);
+      });
+      if (editIndex >= items.length) editIndex = 0;
+      editImageSelector.value = String(editIndex);
+      editImageSelector.style.display = isCanvasEditorMode(mode) && items.length > 0 ? "inline-block" : "none";
+    }
+
+    editImageSelector.addEventListener("change", () => {
+      editIndex = parseInt(editImageSelector.value, 10) || 0;
+      loadEditorForCurrentItem();
+    });
+
+    function drawThumbCanvas(item, canvas) {
+      const maxBoxW = 162;
+      const maxBoxH = 126;
+      const targetW = item.outW || item.origW;
+      const targetH = item.outH || item.origH;
+      const scale = Math.min(maxBoxW / targetW, maxBoxH / targetH, 1);
+      canvas.width = Math.max(1, Math.round(targetW * scale));
+      canvas.height = Math.max(1, Math.round(targetH * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(item.img, 0, 0, canvas.width, canvas.height);
+    }
+
+    function renderWorkspace() {
+      canvasInfo.textContent = `${items.length} image(s) loaded`;
+      if (!items.length) {
+        galleryView.innerHTML = "";
+        watermarkGridView.innerHTML = "";
+        editShellView.style.display = "none";
+        return;
+      }
+
+      refreshEditSelector();
+
+      if (mode === "crop") {
+        galleryView.style.display = "none";
+        watermarkGridView.style.display = "none";
+        editShellView.style.display = "none";
+        cropStackView.style.display = "flex";
+        renderStackedCrop();
+      } else if (mode === "watermark") {
+        galleryView.style.display = "none";
+        cropStackView.style.display = "none";
+        editShellView.style.display = "none";
+        watermarkGridView.style.display = "grid";
+        renderWatermarkGrid();
+      } else if (isCanvasEditorMode(mode)) {
+        galleryView.style.display = "none";
+        cropStackView.style.display = "none";
+        watermarkGridView.style.display = "none";
+        editShellView.style.display = "grid";
+        editorLeftRail.style.display = mode === "edit" ? "flex" : "none";
+        editShellView.classList.toggle("no-rail", mode === "blur");
+        loadEditorForCurrentItem();
+      } else {
+        cropStackView.style.display = "none";
+        watermarkGridView.style.display = "none";
+        editShellView.style.display = "none";
+        galleryView.style.display = "grid";
+        renderGalleryCards();
+      }
+    }
+
+    function formatItemMeta(item) {
+      const showW = item.outW || item.origW;
+      const showH = item.outH || item.origH;
+      if (item.resultBlob) {
+        const diffPct = item.origSize > 0
+          ? Math.round(((item.origSize - item.resultBlob.size) / item.origSize) * 100)
+          : 0;
+        const sign = diffPct >= 0 ? `-${diffPct}%` : `+${Math.abs(diffPct)}%`;
+        return `${item.resultName}<br>${formatKb(item.origSize)} → ${formatKb(item.resultBlob.size)} (${sign})<br>${showW} × ${showH} px`;
+      }
+      return `${item.file.name} (${formatKb(item.origSize)})<br>${showW} × ${showH} px`;
+    }
+
+    function renderGalleryCards() {
+      galleryView.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "thumb-card";
+
+        const badge = document.createElement("div");
+        const isBusy = item.status.endsWith("...");
+        badge.className = "thumb-badge" + (isBusy ? " loading" : item.status === "Done" ? " done" : "");
+        badge.textContent = item.status;
+
+        const stage = document.createElement("div");
+        stage.className = "thumb-stage";
+        const cvs = document.createElement("canvas");
+        drawThumbCanvas(item, cvs);
+        stage.appendChild(cvs);
+
+        const meta = document.createElement("div");
+        meta.className = "thumb-meta";
+        meta.innerHTML = formatItemMeta(item);
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "thumb-dl";
+        dlBtn.type = "button";
+        dlBtn.textContent = "Download";
+        dlBtn.disabled = !item.resultUrl || mode === "pdf";
+        dlBtn.addEventListener("click", () => {
+          const a = document.createElement("a");
+          a.href = item.resultUrl;
+          a.download = item.resultName;
+          a.click();
+        });
+
+        card.appendChild(badge);
+        card.appendChild(stage);
+        card.appendChild(meta);
+        if (mode !== "pdf") {
+          card.appendChild(dlBtn);
+        }
+        galleryView.appendChild(card);
+        item._badge = badge;
+        item._dlBtn = dlBtn;
+        item._meta = meta;
+        item._cvs = cvs;
+      });
+    }
+
+    function renderWatermarkGrid() {
+      watermarkGridView.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "wm-card";
+
+        const badge = document.createElement("div");
+        const isBusy = item.status.endsWith("...");
+        badge.className = "thumb-badge" + (isBusy ? " loading" : item.status === "Done" ? " done" : "");
+        badge.textContent = item.status;
+
+        const stage = document.createElement("div");
+        stage.className = "wm-stage";
+
+        const baseImg = document.createElement("img");
+        baseImg.className = "wm-base-img";
+        baseImg.src = item.resultUrl || item.url;
+        baseImg.alt = item.file.name;
+
+        const overlay = document.createElement("div");
+        overlay.className = "wm-draggable";
+
+        overlay.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          overlay.setPointerCapture(e.pointerId);
+          wmPresetPos.value = "custom";
+          const stageRect = stage.getBoundingClientRect();
+          wmDrag = {
+            stage,
+            overlay,
+            startX: e.clientX,
+            startY: e.clientY,
+            origLeft: overlay.offsetLeft,
+            origTop: overlay.offsetTop,
+            maxLeft: Math.max(0, stageRect.width - overlay.offsetWidth),
+            maxTop: Math.max(0, stageRect.height - overlay.offsetHeight)
+          };
+        });
+
+        overlay.addEventListener("pointermove", (e) => {
+          if (!wmDrag) return;
+          const dx = e.clientX - wmDrag.startX;
+          const dy = e.clientY - wmDrag.startY;
+          const nextLeft = Math.max(0, Math.min(wmDrag.maxLeft, wmDrag.origLeft + dx));
+          const nextTop = Math.max(0, Math.min(wmDrag.maxTop, wmDrag.origTop + dy));
+          wmRel.x = wmDrag.maxLeft > 0 ? nextLeft / wmDrag.maxLeft : 0.5;
+          wmRel.y = wmDrag.maxTop > 0 ? nextTop / wmDrag.maxTop : 0.5;
+          updateWatermarkOverlays();
+        });
+
+        overlay.addEventListener("pointerup", () => {
+          wmDrag = null;
+        });
+
+        stage.appendChild(baseImg);
+        stage.appendChild(overlay);
+
+        const meta = document.createElement("div");
+        meta.className = "thumb-meta";
+        meta.innerHTML = formatItemMeta(item);
+
+        const dlBtn = document.createElement("button");
+        dlBtn.className = "thumb-dl";
+        dlBtn.type = "button";
+        dlBtn.textContent = "Download";
+        dlBtn.disabled = !item.resultUrl;
+        dlBtn.addEventListener("click", () => {
+          const a = document.createElement("a");
+          a.href = item.resultUrl;
+          a.download = item.resultName;
+          a.click();
+        });
+
+        card.appendChild(badge);
+        card.appendChild(stage);
+        card.appendChild(meta);
+        card.appendChild(dlBtn);
+        watermarkGridView.appendChild(card);
+
+        item._badge = badge;
+        item._dlBtn = dlBtn;
+        item._meta = meta;
+        item._wmStage = stage;
+        item._wmOverlay = overlay;
+        item._wmBaseImg = baseImg;
+      });
+
+      requestAnimationFrame(() => updateWatermarkOverlays());
+    }
+
+    function updateWatermarkOverlays() {
+      if (mode !== "watermark") return;
+      const isImgMode = wmMode.value === "image" && watermarkImg;
+      const txtVal = wmText.value || "Watermark";
+      const alphaVal = (parseInt(wmOpacity.value, 10) || 75) / 100;
+      const fontPx = parseInt(wmSize.value, 10) || 28;
+      const colorVal = wmColor.value || "#ffffff";
+      const scalePct = (parseInt(wmScale.value, 10) || 25) / 100;
+
+      items.forEach((item) => {
+        if (!item._wmStage || !item._wmOverlay) return;
+        const stageW = item._wmStage.clientWidth || 220;
+        const stageH = item._wmStage.clientHeight || 180;
+        const ov = item._wmOverlay;
+        ov.style.opacity = String(alphaVal);
+
+        if (isImgMode) {
+          const previewW = Math.max(24, Math.min(stageW * 0.85, Math.round(stageW * scalePct)));
+          ov.innerHTML = "";
+          const im = document.createElement("img");
+          im.src = watermarkImgUrl;
+          im.style.width = previewW + "px";
+          im.style.height = "auto";
+          ov.appendChild(im);
+        } else {
+          const scaledFont = Math.max(12, Math.min(56, Math.round(fontPx * (stageW / 600))));
+          ov.style.fontSize = scaledFont + "px";
+          ov.style.fontWeight = "700";
+          ov.style.color = colorVal;
+          ov.style.textShadow = "0 1px 3px rgba(0,0,0,0.7)";
+          ov.textContent = txtVal;
+        }
+
+        const ovW = ov.offsetWidth || 60;
+        const ovH = ov.offsetHeight || 24;
+        const maxL = Math.max(0, stageW - ovW);
+        const maxT = Math.max(0, stageH - ovH);
+        ov.style.left = Math.round(wmRel.x * maxL) + "px";
+        ov.style.top = Math.round(wmRel.y * maxT) + "px";
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      if (mode === "watermark") updateWatermarkOverlays();
+      if (isCanvasEditorMode(mode)) {
+        if (editTool === "crop") syncEditCropOverlay();
+        renderEditLayersDom();
+      }
+    });
+
+    function renderStackedCrop() {
+      stackBox.querySelectorAll(".stack-layer").forEach((el) => el.remove());
+      for (let i = items.length - 1; i >= 1; i--) {
+        const layer = document.createElement("img");
+        layer.className = "stack-layer";
+        layer.src = items[i].url;
+        layer.style.transform = `translate(${Math.min(i * 4, 16)}px, ${Math.min(i * 4, 16)}px)`;
+        layer.style.opacity = "0.55";
+        stackBox.insertBefore(layer, stackTopImg);
+      }
+      stackTopImg.onload = () => initCropOverlay();
+      stackTopImg.src = items[0].url;
+    }
+
+    function initCropOverlay() {
+      const w = stackTopImg.clientWidth || 200;
+      const h = stackTopImg.clientHeight || 200;
+      cropRect = {
+        x: Math.round(w * 0.1),
+        y: Math.round(h * 0.1),
+        w: Math.max(24, Math.round(w * 0.8)),
+        h: Math.max(24, Math.round(h * 0.8))
+      };
+      syncCropBoxAndInputs();
+    }
+
+    function syncCropBoxAndInputs() {
+      const imgW = stackTopImg.clientWidth || 1;
+      const imgH = stackTopImg.clientHeight || 1;
+      cropRect.w = Math.max(16, Math.min(imgW, cropRect.w));
+      cropRect.h = Math.max(16, Math.min(imgH, cropRect.h));
+      cropRect.x = Math.max(0, Math.min(imgW - cropRect.w, cropRect.x));
+      cropRect.y = Math.max(0, Math.min(imgH - cropRect.h, cropRect.y));
+
+      cropBox.style.left = cropRect.x + "px";
+      cropBox.style.top = cropRect.y + "px";
+      cropBox.style.width = cropRect.w + "px";
+      cropBox.style.height = cropRect.h + "px";
+
+      const scaleX = items[0].origW / imgW;
+      const scaleY = items[0].origH / imgH;
+      cropX.value = Math.round(cropRect.x * scaleX);
+      cropY.value = Math.round(cropRect.y * scaleY);
+      cropW.value = Math.round(cropRect.w * scaleX);
+      cropH.value = Math.round(cropRect.h * scaleY);
+    }
+
+    cropRatio.addEventListener("change", () => {
+      if (cropRatio.value === "free") return;
+      const [rw, rh] = cropRatio.value.split(":").map(Number);
+      cropRect.h = Math.round(cropRect.w / (rw / rh));
+      syncCropBoxAndInputs();
+    });
+
+    [cropX, cropY, cropW, cropH].forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const imgW = stackTopImg.clientWidth || 1;
+        const imgH = stackTopImg.clientHeight || 1;
+        cropRect = {
+          x: ((parseFloat(cropX.value) || 0) / items[0].origW) * imgW,
+          y: ((parseFloat(cropY.value) || 0) / items[0].origH) * imgH,
+          w: ((parseFloat(cropW.value) || 20) / items[0].origW) * imgW,
+          h: ((parseFloat(cropH.value) || 20) / items[0].origH) * imgH
+        };
+        syncCropBoxAndInputs();
+      });
+    });
+
+    cropBox.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      cropBox.setPointerCapture(e.pointerId);
+      const handle = e.target.dataset.handle || "move";
+      dragInfo = {
+        handle,
+        startX: e.clientX,
+        startY: e.clientY,
+        orig: { ...cropRect }
+      };
+    });
+
+    cropBox.addEventListener("pointermove", (e) => {
+      if (!dragInfo) return;
+      const dx = e.clientX - dragInfo.startX;
+      const dy = e.clientY - dragInfo.startY;
+      const o = dragInfo.orig;
+      const h = dragInfo.handle;
+
+      if (h === "move") {
+        cropRect.x = o.x + dx;
+        cropRect.y = o.y + dy;
+      } else {
+        if (h.includes("e")) cropRect.w = o.w + dx;
+        if (h.includes("s")) cropRect.h = o.h + dy;
+        if (h.includes("w")) {
+          cropRect.w = o.w - dx;
+          cropRect.x = o.x + dx;
+        }
+        if (h.includes("n")) {
+          cropRect.h = o.h - dy;
+          cropRect.y = o.y + dy;
+        }
+        if (cropRatio.value !== "free") {
+          const [rw, rh] = cropRatio.value.split(":").map(Number);
+          cropRect.h = cropRect.w / (rw / rh);
+        }
+      }
+      syncCropBoxAndInputs();
+    });
+
+    cropBox.addEventListener("pointerup", () => { dragInfo = null; });
+
+    function loadEditorForCurrentItem() {
+      const item = items[editIndex];
+      if (!item) return;
+      const w = item.img.naturalWidth || item.origW;
+      const h = item.img.naturalHeight || item.origH;
+      editorMainCanvas.width = w;
+      editorMainCanvas.height = h;
+      const ctx = editorMainCanvas.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+      ctx.drawImage(item.img, 0, 0, w, h);
+
+      editResW.value = w;
+      editResH.value = h;
+      const defaultBlurDim = Math.max(40, Math.min(220, Math.round(Math.min(w, h) * 0.22)));
+      newBlurW.value = defaultBlurDim;
+      newBlurH.value = defaultBlurDim;
+
+      editZoom = 1;
+      zoomLabel.textContent = "Zoom 100%";
+      editorZoomWrap.style.transform = "scale(1)";
+
+      editLayers = [];
+      selectedLayerId = null;
+      syncSelectedLayerPanel();
+      renderBlurBoxesList();
+      renderEditLayersDom();
+
+      undoStack = [editorMainCanvas.toDataURL("image/png")];
+      redoStack = [];
+      updateUndoRedoButtons();
+      setEditTool(mode === "blur" ? "blur" : "pointer");
+    }
+
+    function pushUndoState() {
+      undoStack.push(editorMainCanvas.toDataURL("image/png"));
+      if (undoStack.length > 25) undoStack.shift();
+      redoStack = [];
+      updateUndoRedoButtons();
+    }
+
+    function restoreCanvasFromDataUrl(dataUrl) {
+      return new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => {
+          editorMainCanvas.width = im.naturalWidth || im.width;
+          editorMainCanvas.height = im.naturalHeight || im.height;
+          const ctx = editorMainCanvas.getContext("2d");
+          ctx.clearRect(0, 0, editorMainCanvas.width, editorMainCanvas.height);
+          ctx.drawImage(im, 0, 0);
+          editResW.value = editorMainCanvas.width;
+          editResH.value = editorMainCanvas.height;
+          resolve();
+        };
+        im.src = dataUrl;
+      });
+    }
+
+    function updateUndoRedoButtons() {
+      undoBtn.disabled = undoStack.length <= 1;
+      redoBtn.disabled = redoStack.length === 0;
+    }
+
+    undoBtn.addEventListener("click", async () => {
+      if (undoStack.length <= 1) return;
+      const current = undoStack.pop();
+      redoStack.push(current);
+      await restoreCanvasFromDataUrl(undoStack[undoStack.length - 1]);
+      updateUndoRedoButtons();
+    });
+
+    redoBtn.addEventListener("click", async () => {
+      if (!redoStack.length) return;
+      const next = redoStack.pop();
+      undoStack.push(next);
+      await restoreCanvasFromDataUrl(next);
+      updateUndoRedoButtons();
+    });
+
+    function setZoomLevel(val) {
+      editZoom = Math.max(0.25, Math.min(3, Number(val.toFixed(2))));
+      editorZoomWrap.style.transform = `scale(${editZoom})`;
+      zoomLabel.textContent = `Zoom ${Math.round(editZoom * 100)}%`;
+    }
+
+    zoomInBtn.addEventListener("click", () => setZoomLevel(editZoom + 0.15));
+    zoomOutBtn.addEventListener("click", () => setZoomLevel(editZoom - 0.15));
+
+    const railBtns = document.querySelectorAll(".tool-rail-btn");
+    const toolBoxes = {
+      pointer: document.getElementById("etoolPointerBox"),
+      resize: document.getElementById("etoolResizeBox"),
+      crop: document.getElementById("etoolCropBox"),
+      transform: document.getElementById("etoolTransformBox"),
+      draw: document.getElementById("etoolDrawBox"),
+      text: document.getElementById("etoolTextBox"),
+      corners: document.getElementById("etoolCornersBox"),
+      open: document.getElementById("etoolOpenBox")
+    };
+
+    function setEditTool(nextTool) {
+      editTool = nextTool;
+      railBtns.forEach((b) => {
+        const isAct = b.dataset.etool === nextTool;
+        b.classList.toggle("active", isAct);
+        if (isAct && window.innerWidth <= 720) {
+          b.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      });
+      Object.keys(toolBoxes).forEach((k) => {
+        toolBoxes[k].style.display = mode === "edit" && k === nextTool ? "block" : "none";
+      });
+      editorCropBox.style.display = mode === "edit" && nextTool === "crop" ? "block" : "none";
+      if (mode === "edit" && nextTool === "crop") {
+        initEditCropBox();
+      }
+    }
+
+    railBtns.forEach((btn) => btn.addEventListener("click", () => setEditTool(btn.dataset.etool)));
+
+    newBlurStrength.addEventListener("input", () => {
+      const val = parseInt(newBlurStrength.value, 10) || 18;
+      newBlurStrengthVal.textContent = val + "px";
+      const sel = getSelectedLayer();
+      if (sel && sel.type === "blur") {
+        sel.blurPx = val;
+        selBlurStrength.value = val;
+        selBlurStrengthVal.textContent = val + "px";
+        renderBlurBoxesList();
+        renderEditLayersDom();
+      }
+    });
+
+    function getBlurBoxes() {
+      return editLayers.filter((l) => l.type === "blur");
+    }
+
+    function renderBlurBoxesList() {
+      const blurs = getBlurBoxes();
+      blurBoxesList.innerHTML = "";
+      if (!blurs.length) {
+        blurBoxesList.innerHTML = `<div class="hint-box" style="margin:0;">No blur boxes added yet. Tap "+ Add Blur Box" to place one.</div>`;
+        return;
+      }
+      blurs.forEach((b, idx) => {
+        const row = document.createElement("div");
+        row.className = "blur-list-item" + (b.id === selectedLayerId ? " active" : "");
+
+        const info = document.createElement("span");
+        info.style.cursor = "pointer";
+        info.textContent = `Blur #${idx + 1} (${Math.round(b.w)}×${Math.round(b.h)}, ${b.blurPx}px)`;
+        info.addEventListener("click", () => {
+          selectedLayerId = b.id;
+          syncSelectedLayerPanel();
+          renderBlurBoxesList();
+          renderEditLayersDom();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "mini-action-btn";
+        delBtn.type = "button";
+        delBtn.style.padding = "4px 8px";
+        delBtn.style.fontSize = "11px";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteLayerById(b.id);
+        });
+
+        row.appendChild(info);
+        row.appendChild(delBtn);
+        blurBoxesList.appendChild(row);
+      });
+    }
+
+    function addNewBlurBox() {
+      const blurPx = Math.max(4, Math.min(60, parseInt(newBlurStrength.value, 10) || 18));
+      const bw = Math.max(24, Math.min(editorMainCanvas.width, parseInt(newBlurW.value, 10) || 140));
+      const bh = Math.max(24, Math.min(editorMainCanvas.height, parseInt(newBlurH.value, 10) || 140));
+      const existingCount = getBlurBoxes().length;
+      const offsetStep = existingCount * 24;
+
+      const maxX = Math.max(0, editorMainCanvas.width - bw);
+      const maxY = Math.max(0, editorMainCanvas.height - bh);
+      const bx = Math.min(maxX, Math.max(0, Math.round((editorMainCanvas.width - bw) * 0.5 + offsetStep)));
+      const by = Math.min(maxY, Math.max(0, Math.round((editorMainCanvas.height - bh) * 0.4 + offsetStep)));
+
+      const newLayer = {
+        id: "blur_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        type: "blur",
+        blurPx,
+        x: bx,
+        y: by,
+        w: bw,
+        h: bh,
+        baseW: bw,
+        baseH: bh,
+        rot: 0,
+        flipH: false,
+        flipV: false
+      };
+
+      editLayers.push(newLayer);
+      selectedLayerId = newLayer.id;
+      syncSelectedLayerPanel();
+      renderBlurBoxesList();
+      renderEditLayersDom();
+      statusMsg.textContent = `Blur box #${existingCount + 1} added — drag, resize, or adjust blur`;
+    }
+
+    addBlurBoxBtn.addEventListener("click", addNewBlurBox);
+
+    function getSelectedLayer() {
+      return editLayers.find((l) => l.id === selectedLayerId) || null;
+    }
+
+    function syncSelectedLayerPanel() {
+      const layer = getSelectedLayer();
+      if (!layer) {
+        selectedLayerControls.style.display = "none";
+        selectedBlurControls.style.display = "none";
+        return;
+      }
+
+      if (layer.type === "blur") {
+        selectedLayerControls.style.display = "none";
+        selectedBlurControls.style.display = "block";
+        const blurs = getBlurBoxes();
+        const blurIdx = blurs.findIndex((b) => b.id === layer.id);
+        selectedBlurLabel.textContent = `Selected: Blur Box #${blurIdx + 1}`;
+        const bVal = layer.blurPx || 18;
+        selBlurStrength.value = bVal;
+        selBlurStrengthVal.textContent = bVal + "px";
+        const pct = Math.max(20, Math.min(350, Math.round((layer.w / Math.max(1, layer.baseW)) * 100)));
+        selBlurSize.value = pct;
+        selBlurSizeVal.textContent = pct + "%";
+        return;
+      }
+
+      selectedBlurControls.style.display = "none";
+      selectedLayerControls.style.display = "block";
+      selectedLayerLabel.textContent = layer.type === "text" ? `Text: "${layer.text}"` : "Added Image";
+      const pct = Math.max(12, Math.min(400, Math.round((layer.w / Math.max(1, layer.baseW)) * 100)));
+      selLayerSize.value = pct;
+      selLayerSizeVal.textContent = pct + "%";
+    }
+
+    selBlurStrength.addEventListener("input", () => {
+      const layer = getSelectedLayer();
+      if (!layer || layer.type !== "blur") return;
+      const val = Math.max(4, Math.min(60, parseInt(selBlurStrength.value, 10) || 18));
+      layer.blurPx = val;
+      selBlurStrengthVal.textContent = val + "px";
+      newBlurStrength.value = val;
+      newBlurStrengthVal.textContent = val + "px";
+      renderBlurBoxesList();
+      renderEditLayersDom();
+    });
+
+    selBlurSize.addEventListener("input", () => {
+      const layer = getSelectedLayer();
+      if (!layer || layer.type !== "blur") return;
+      const pct = Math.max(20, Math.min(350, parseInt(selBlurSize.value, 10) || 100));
+      applyLayerSizePct(layer, pct);
+      selBlurSizeVal.textContent = pct + "%";
+    });
+
+    deleteSelectedBlurBtn.addEventListener("click", () => {
+      if (!selectedLayerId) return;
+      deleteLayerById(selectedLayerId);
+    });
+
+    function applyLayerSizePct(layer, pct) {
+      const ratio = layer.h / Math.max(1, layer.w);
+      const nextW = Math.max(16, Math.round((layer.baseW * pct) / 100));
+      const nextH = Math.max(16, Math.round(nextW * ratio));
+      layer.w = nextW;
+      layer.h = nextH;
+      if (layer.type === "text") {
+        layer.fontSize = Math.max(12, Math.round((layer.baseFontSize * pct) / 100));
+      }
+      selLayerSizeVal.textContent = pct + "%";
+      if (layer.type === "blur") renderBlurBoxesList();
+      renderEditLayersDom();
+    }
+
+    selLayerSize.addEventListener("input", () => {
+      const layer = getSelectedLayer();
+      if (!layer) return;
+      applyLayerSizePct(layer, parseInt(selLayerSize.value, 10) || 100);
+    });
+
+    selRotRightBtn.addEventListener("click", () => {
+      const layer = getSelectedLayer();
+      if (!layer || layer.type === "blur") return;
+      layer.rot = (layer.rot + 90) % 360;
+      renderEditLayersDom();
+    });
+
+    selRotLeftBtn.addEventListener("click", () => {
+      const layer = getSelectedLayer();
+      if (!layer || layer.type === "blur") return;
+      layer.rot = (layer.rot - 90 + 360) % 360;
+      renderEditLayersDom();
+    });
+
+    selFlipHBtn.addEventListener("click", () => {
+      const layer = getSelectedLayer();
+      if (!layer || layer.type === "blur") return;
+      layer.flipH = !layer.flipH;
+      renderEditLayersDom();
+    });
+
+    selFlipVBtn.addEventListener("click", () => {
+      const layer = getSelectedLayer();
+      if (!layer || layer.type === "blur") return;
+      layer.flipV = !layer.flipV;
+      renderEditLayersDom();
+    });
+
+    function deleteLayerById(id) {
+      editLayers = editLayers.filter((l) => l.id !== id);
+      if (selectedLayerId === id) {
+        selectedLayerId = editLayers.length ? editLayers[editLayers.length - 1].id : null;
+      }
+      syncSelectedLayerPanel();
+      renderBlurBoxesList();
+      renderEditLayersDom();
+      statusMsg.textContent = "Removed selected layer";
+    }
+
+    selDeleteBtn.addEventListener("click", () => {
+      if (!selectedLayerId) return;
+      deleteLayerById(selectedLayerId);
+    });
+
+    function renderEditLayersDom() {
+      editorLayersContainer.innerHTML = "";
+      const dispW = editorMainCanvas.clientWidth || 1;
+      const dispH = editorMainCanvas.clientHeight || 1;
+      const sx = dispW / Math.max(1, editorMainCanvas.width);
+      const sy = dispH / Math.max(1, editorMainCanvas.height);
+      const baseCanvasDataUrl = editorMainCanvas.toDataURL("image/png");
+
+      editLayers.forEach((layer) => {
+        const isSelected = layer.id === selectedLayerId;
+        const isBlur = layer.type === "blur";
+
+        const box = document.createElement("div");
+        box.className = "overlay-layer-box" + (isBlur ? " blur-box" : "") + (isSelected ? " selected" : "");
+        box.style.left = Math.round(layer.x * sx) + "px";
+        box.style.top = Math.round(layer.y * sy) + "px";
+        box.style.width = Math.max(20, Math.round(layer.w * sx)) + "px";
+        box.style.height = Math.max(20, Math.round(layer.h * sy)) + "px";
+
+        const inner = document.createElement("div");
+        inner.style.width = "100%";
+        inner.style.height = "100%";
+        inner.style.position = "relative";
+        inner.style.pointerEvents = "none";
+
+        if (isBlur) {
+          const previewBlurImg = document.createElement("img");
+          previewBlurImg.src = baseCanvasDataUrl;
+          previewBlurImg.style.position = "absolute";
+          previewBlurImg.style.width = dispW + "px";
+          previewBlurImg.style.height = dispH + "px";
+          previewBlurImg.style.maxWidth = "none";
+          previewBlurImg.style.maxHeight = "none";
+          const dispBlurPx = Math.max(2, Math.round((layer.blurPx || 18) * sx));
+          previewBlurImg.style.filter = `blur(${dispBlurPx}px)`;
+          previewBlurImg.style.left = (-Math.round(layer.x * sx) - dispBlurPx) + "px";
+          previewBlurImg.style.top = (-Math.round(layer.y * sy) - dispBlurPx) + "px";
+          previewBlurImg.style.transform = `scale(${1 + (dispBlurPx * 2) / Math.max(1, dispW)}, ${1 + (dispBlurPx * 2) / Math.max(1, dispH)})`;
+          previewBlurImg.style.transformOrigin = "top left";
+          inner.appendChild(previewBlurImg);
+
+          const tag = document.createElement("div");
+          tag.className = "blur-tag";
+          tag.textContent = `BLUR ${layer.blurPx || 18}px`;
+          box.appendChild(tag);
+        } else {
+          inner.style.display = "flex";
+          inner.style.alignItems = "center";
+          inner.style.justifyContent = "center";
+          const scaleX = layer.flipH ? -1 : 1;
+          const scaleY = layer.flipV ? -1 : 1;
+          inner.style.transform = `rotate(${layer.rot}deg) scale(${scaleX}, ${scaleY})`;
+
+          if (layer.type === "text") {
+            inner.style.color = layer.color;
+            inner.style.fontWeight = "700";
+            inner.style.fontSize = Math.max(11, Math.round(layer.fontSize * sx)) + "px";
+            inner.style.whiteSpace = "nowrap";
+            inner.style.textShadow = "0 1px 3px rgba(0,0,0,0.65)";
+            inner.textContent = layer.text;
+          } else if (layer.type === "image" && layer.imgUrl) {
+            const im = document.createElement("img");
+            im.src = layer.imgUrl;
+            im.style.width = "100%";
+            im.style.height = "100%";
+            im.style.objectFit = "fill";
+            im.style.display = "block";
+            inner.appendChild(im);
+          }
+        }
+
+        const handle = document.createElement("div");
+        handle.className = "overlay-resize-handle";
+        handle.dataset.lhandle = "resize";
+
+        box.appendChild(inner);
+        box.appendChild(handle);
+
+        const applyGeom = () => {
+          const curLeftPx = Math.round(layer.x * sx);
+          const curTopPx = Math.round(layer.y * sy);
+          const curWPx = Math.max(20, Math.round(layer.w * sx));
+          const curHPx = Math.max(20, Math.round(layer.h * sy));
+          box.style.left = curLeftPx + "px";
+          box.style.top = curTopPx + "px";
+          box.style.width = curWPx + "px";
+          box.style.height = curHPx + "px";
+
+          if (isBlur) {
+            const im = inner.querySelector("img");
+            if (im) {
+              const dispBlurPx = Math.max(2, Math.round((layer.blurPx || 18) * sx));
+              im.style.filter = `blur(${dispBlurPx}px)`;
+              im.style.left = (-curLeftPx - dispBlurPx) + "px";
+              im.style.top = (-curTopPx - dispBlurPx) + "px";
+            }
+          } else if (layer.type === "text") {
+            inner.style.fontSize = Math.max(11, Math.round(layer.fontSize * sx)) + "px";
+          }
+        };
+
+        box.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        box.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectedLayerId = layer.id;
+          Array.from(editorLayersContainer.children).forEach((c) => {
+            c.classList.toggle("selected", c === box);
+          });
+          syncSelectedLayerPanel();
+          if (mode === "blur") renderBlurBoxesList();
+          try { box.setPointerCapture(e.pointerId); } catch (_) {}
+
+          const isResize = e.target.dataset.lhandle === "resize";
+          layerDragState = {
+            layerId: layer.id,
+            pointerId: e.pointerId,
+            mode: isResize ? "resize" : "move",
+            startX: e.clientX,
+            startY: e.clientY,
+            orig: { ...layer }
+          };
+        });
+
+        box.addEventListener("pointermove", (e) => {
+          if (!layerDragState || layerDragState.layerId !== layer.id) return;
+          e.preventDefault();
+          const rect = editorMainCanvas.getBoundingClientRect();
+          const scaleFactorX = editorMainCanvas.width / Math.max(1, rect.width);
+          const scaleFactorY = editorMainCanvas.height / Math.max(1, rect.height);
+          const dx = (e.clientX - layerDragState.startX) * scaleFactorX;
+          const dy = (e.clientY - layerDragState.startY) * scaleFactorY;
+          const o = layerDragState.orig;
+
+          if (layerDragState.mode === "move") {
+            layer.x = Math.max(0, Math.min(editorMainCanvas.width - layer.w, o.x + dx));
+            layer.y = Math.max(0, Math.min(editorMainCanvas.height - layer.h, o.y + dy));
+          } else {
+            if (isBlur) {
+              layer.w = Math.max(20, Math.min(editorMainCanvas.width - o.x, Math.round(o.w + dx)));
+              layer.h = Math.max(20, Math.min(editorMainCanvas.height - o.y, Math.round(o.h + dy)));
+            } else {
+              const nextW = Math.max(16, Math.min(editorMainCanvas.width - o.x, o.w + dx));
+              const ratio = o.h / Math.max(1, o.w);
+              layer.w = nextW;
+              layer.h = Math.max(16, Math.min(editorMainCanvas.height - o.y, Math.round(nextW * ratio)));
+              if (layer.type === "text") {
+                layer.fontSize = Math.max(12, Math.round(o.fontSize * (nextW / Math.max(1, o.w))));
+              }
+            }
+            const pct = Math.max(20, Math.min(400, Math.round((layer.w / Math.max(1, layer.baseW)) * 100)));
+            selLayerSize.value = pct;
+            selLayerSizeVal.textContent = pct + "%";
+            selBlurSize.value = Math.max(20, Math.min(350, pct));
+            selBlurSizeVal.textContent = selBlurSize.value + "%";
+          }
+          applyGeom();
+        });
+
+        const endLayerDrag = () => {
+          if (layerDragState && layerDragState.layerId === layer.id) {
+            try { box.releasePointerCapture(layerDragState.pointerId); } catch (_) {}
+            layerDragState = null;
+            if (isBlur && mode === "blur") renderBlurBoxesList();
+          }
+        };
+        box.addEventListener("pointerup", endLayerDrag);
+        box.addEventListener("pointercancel", endLayerDrag);
+
+        editorLayersContainer.appendChild(box);
+      });
+    }
+
+    addTextLayerBtn.addEventListener("click", () => {
+      const txt = editAddTextInput.value.trim() || "Text";
+      const sz = Math.max(12, parseInt(editAddTextSize.value, 10) || 36);
+      const col = editAddTextColor.value || "#ffffff";
+
+      const probe = document.createElement("canvas").getContext("2d");
+      probe.font = `700 ${sz}px system-ui, -apple-system, sans-serif`;
+      const estW = Math.max(40, Math.ceil(probe.measureText(txt).width) + 12);
+      const estH = Math.max(24, Math.ceil(sz * 1.25));
+
+      const newLayer = {
+        id: "lyr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        type: "text",
+        text: txt,
+        fontSize: sz,
+        baseFontSize: sz,
+        color: col,
+        x: Math.max(0, Math.round((editorMainCanvas.width - estW) * 0.2)),
+        y: Math.max(0, Math.round((editorMainCanvas.height - estH) * 0.2)),
+        w: estW,
+        h: estH,
+        baseW: estW,
+        baseH: estH,
+        rot: 0,
+        flipH: false,
+        flipV: false
+      };
+
+      editLayers.push(newLayer);
+      selectedLayerId = newLayer.id;
+      syncSelectedLayerPanel();
+      renderEditLayersDom();
+      setEditTool("pointer");
+      statusMsg.textContent = "Text added — drag or resize freely";
+    });
+
+    openOverlayInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const im = new Image();
+      im.onload = () => {
+        const initW = Math.max(40, Math.round(editorMainCanvas.width * 0.28));
+        const ratio = (im.naturalHeight || im.height || 100) / Math.max(1, im.naturalWidth || im.width || 100);
+        const initH = Math.max(40, Math.round(initW * ratio));
+
+        const newLayer = {
+          id: "lyr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          type: "image",
+          imgObj: im,
+          imgUrl: url,
+          x: Math.max(0, Math.round(editorMainCanvas.width * 0.12)),
+          y: Math.max(0, Math.round(editorMainCanvas.height * 0.12)),
+          w: initW,
+          h: initH,
+          baseW: initW,
+          baseH: initH,
+          rot: 0,
+          flipH: false,
+          flipV: false
+        };
+
+        editLayers.push(newLayer);
+        selectedLayerId = newLayer.id;
+        syncSelectedLayerPanel();
+        renderEditLayersDom();
+        setEditTool("pointer");
+        openOverlayInput.value = "";
+        statusMsg.textContent = "Image added — drag or resize freely";
+      };
+      im.src = url;
+    });
+
+    function bakeLayersIntoCanvas() {
+      if (!editLayers.length) return;
+      const ctx = editorMainCanvas.getContext("2d");
+
+      editLayers.forEach((layer) => {
+        if (layer.type === "blur") {
+          const bx = Math.max(0, Math.round(layer.x));
+          const by = Math.max(0, Math.round(layer.y));
+          const bw = Math.max(1, Math.min(editorMainCanvas.width - bx, Math.round(layer.w)));
+          const bh = Math.max(1, Math.min(editorMainCanvas.height - by, Math.round(layer.h)));
+          const bStrength = Math.max(2, Math.min(80, layer.blurPx || 18));
+
+          const snap = document.createElement("canvas");
+          snap.width = editorMainCanvas.width;
+          snap.height = editorMainCanvas.height;
+          snap.getContext("2d").drawImage(editorMainCanvas, 0, 0);
+
+          const pad = bStrength * 2;
+          const blurTmp = document.createElement("canvas");
+          blurTmp.width = bw + pad * 2;
+          blurTmp.height = bh + pad * 2;
+          const bCtx = blurTmp.getContext("2d");
+          bCtx.filter = `blur(${bStrength}px)`;
+          bCtx.drawImage(
+            snap,
+            Math.max(0, bx - pad),
+            Math.max(0, by - pad),
+            Math.min(snap.width - Math.max(0, bx - pad), bw + pad * 2),
+            Math.min(snap.height - Math.max(0, by - pad), bh + pad * 2),
+            pad - (bx - Math.max(0, bx - pad)),
+            pad - (by - Math.max(0, by - pad)),
+            Math.min(snap.width - Math.max(0, bx - pad), bw + pad * 2),
+            Math.min(snap.height - Math.max(0, by - pad), bh + pad * 2)
+          );
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(bx, by, bw, bh);
+          ctx.clip();
+          ctx.drawImage(blurTmp, bx - pad, by - pad);
+          ctx.restore();
+          return;
+        }
+
+        ctx.save();
+        const cx = layer.x + layer.w / 2;
+        const cy = layer.y + layer.h / 2;
+        ctx.translate(cx, cy);
+        ctx.rotate((layer.rot * Math.PI) / 180);
+        ctx.scale(layer.flipH ? -1 : 1, layer.flipV ? -1 : 1);
+
+        if (layer.type === "text") {
+          ctx.font = `700 ${layer.fontSize}px system-ui, -apple-system, sans-serif`;
+          ctx.fillStyle = layer.color;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(layer.text, 0, 0);
+        } else if (layer.type === "image" && layer.imgObj) {
+          ctx.drawImage(layer.imgObj, -layer.w / 2, -layer.h / 2, layer.w, layer.h);
+        }
+        ctx.restore();
+      });
+
+      editLayers = [];
+      selectedLayerId = null;
+      syncSelectedLayerPanel();
+      renderBlurBoxesList();
+      renderEditLayersDom();
+    }
+
+    function initEditCropBox() {
+      const dispW = editorMainCanvas.clientWidth || 200;
+      const dispH = editorMainCanvas.clientHeight || 200;
+      editCropRect = {
+        x: Math.round(dispW * 0.1),
+        y: Math.round(dispH * 0.1),
+        w: Math.max(20, Math.round(dispW * 0.8)),
+        h: Math.max(20, Math.round(dispH * 0.8))
+      };
+      syncEditCropOverlay();
+    }
+
+    function syncEditCropOverlay() {
+      const dispW = editorMainCanvas.clientWidth || 1;
+      const dispH = editorMainCanvas.clientHeight || 1;
+      editCropRect.w = Math.max(16, Math.min(dispW, editCropRect.w));
+      editCropRect.h = Math.max(16, Math.min(dispH, editCropRect.h));
+      editCropRect.x = Math.max(0, Math.min(dispW - editCropRect.w, editCropRect.x));
+      editCropRect.y = Math.max(0, Math.min(dispH - editCropRect.h, editCropRect.y));
+      editorCropBox.style.left = editCropRect.x + "px";
+      editorCropBox.style.top = editCropRect.y + "px";
+      editorCropBox.style.width = editCropRect.w + "px";
+      editorCropBox.style.height = editCropRect.h + "px";
+    }
+
+    editorCropBox.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      editorCropBox.setPointerCapture(e.pointerId);
+      editCropDrag = {
+        handle: e.target.dataset.ehandle || "move",
+        startX: e.clientX,
+        startY: e.clientY,
+        orig: { ...editCropRect }
+      };
+    });
+
+    editorCropBox.addEventListener("pointermove", (e) => {
+      if (!editCropDrag) return;
+      const dx = (e.clientX - editCropDrag.startX) / editZoom;
+      const dy = (e.clientY - editCropDrag.startY) / editZoom;
+      const o = editCropDrag.orig;
+      const h = editCropDrag.handle;
+      if (h === "move") {
+        editCropRect.x = o.x + dx;
+        editCropRect.y = o.y + dy;
+      } else {
+        if (h.includes("e")) editCropRect.w = o.w + dx;
+        if (h.includes("s")) editCropRect.h = o.h + dy;
+        if (h.includes("w")) { editCropRect.w = o.w - dx; editCropRect.x = o.x + dx; }
+        if (h.includes("n")) { editCropRect.h = o.h - dy; editCropRect.y = o.y + dy; }
+      }
+      syncEditCropOverlay();
+    });
+
+    editorCropBox.addEventListener("pointerup", () => { editCropDrag = null; });
+
+    applyEditCropBtn.addEventListener("click", () => {
+      bakeLayersIntoCanvas();
+      const dispW = Math.max(1, editorMainCanvas.clientWidth || 1);
+      const dispH = Math.max(1, editorMainCanvas.clientHeight || 1);
+      const sx = Math.max(0, Math.min(editorMainCanvas.width - 1, Math.round((editCropRect.x / dispW) * editorMainCanvas.width)));
+      const sy = Math.max(0, Math.min(editorMainCanvas.height - 1, Math.round((editCropRect.y / dispH) * editorMainCanvas.height)));
+      const sw = Math.max(1, Math.min(editorMainCanvas.width - sx, Math.round((editCropRect.w / dispW) * editorMainCanvas.width)));
+      const sh = Math.max(1, Math.min(editorMainCanvas.height - sy, Math.round((editCropRect.h / dispH) * editorMainCanvas.height)));
+
+      const temp = document.createElement("canvas");
+      temp.width = sw;
+      temp.height = sh;
+      temp.getContext("2d").drawImage(editorMainCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+
+      editorMainCanvas.width = sw;
+      editorMainCanvas.height = sh;
+      editorMainCanvas.getContext("2d").drawImage(temp, 0, 0);
+      editResW.value = sw;
+      editResH.value = sh;
+      pushUndoState();
+      setEditTool("pointer");
+      statusMsg.textContent = `Cropped to ${sw} × ${sh} px`;
+    });
+
+    editResW.addEventListener("input", () => {
+      if (!editMaintainRatio.checked) return;
+      const w = parseInt(editResW.value, 10);
+      const ratio = editorMainCanvas.width / Math.max(1, editorMainCanvas.height);
+      if (w > 0 && ratio > 0) {
+        editResH.value = Math.max(1, Math.round(w / ratio));
+      }
+    });
+
+    editResH.addEventListener("input", () => {
+      if (!editMaintainRatio.checked) return;
+      const h = parseInt(editResH.value, 10);
+      const ratio = editorMainCanvas.width / Math.max(1, editorMainCanvas.height);
+      if (h > 0 && ratio > 0) {
+        editResW.value = Math.max(1, Math.round(h * ratio));
+      }
+    });
+
+    applyEditResizeBtn.addEventListener("click", () => {
+      const nw = Math.max(1, parseInt(editResW.value, 10) || editorMainCanvas.width);
+      const nh = Math.max(1, parseInt(editResH.value, 10) || editorMainCanvas.height);
+      const scaleX = nw / Math.max(1, editorMainCanvas.width);
+      const scaleY = nh / Math.max(1, editorMainCanvas.height);
+
+      bakeLayersIntoCanvas();
+      const temp = document.createElement("canvas");
+      temp.width = nw;
+      temp.height = nh;
+      temp.getContext("2d").drawImage(editorMainCanvas, 0, 0, nw, nh);
+      editorMainCanvas.width = nw;
+      editorMainCanvas.height = nh;
+      editorMainCanvas.getContext("2d").drawImage(temp, 0, 0);
+
+      editLayers.forEach((l) => {
+        l.x *= scaleX;
+        l.y *= scaleY;
+        l.w *= scaleX;
+        l.h *= scaleY;
+      });
+      renderEditLayersDom();
+      pushUndoState();
+      statusMsg.textContent = `Resized to ${nw} × ${nh} px`;
+    });
+
+    function transformWholeEditor(fn) {
+      bakeLayersIntoCanvas();
+      const w = editorMainCanvas.width;
+      const h = editorMainCanvas.height;
+      const src = document.createElement("canvas");
+      src.width = w;
+      src.height = h;
+      src.getContext("2d").drawImage(editorMainCanvas, 0, 0);
+
+      const ctx = editorMainCanvas.getContext("2d");
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      fn(src, editorMainCanvas, ctx);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+      editResW.value = editorMainCanvas.width;
+      editResH.value = editorMainCanvas.height;
+      pushUndoState();
+    }
+
+    rotRightBtn.addEventListener("click", () => {
+      transformWholeEditor((src, dst, ctx) => {
+        dst.width = src.height;
+        dst.height = src.width;
+        ctx.translate(dst.width / 2, dst.height / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.drawImage(src, -src.width / 2, -src.height / 2);
+      });
+    });
+
+    rotLeftBtn.addEventListener("click", () => {
+      transformWholeEditor((src, dst, ctx) => {
+        dst.width = src.height;
+        dst.height = src.width;
+        ctx.translate(dst.width / 2, dst.height / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.drawImage(src, -src.width / 2, -src.height / 2);
+      });
+    });
+
+    flipHBtn.addEventListener("click", () => {
+      transformWholeEditor((src, dst, ctx) => {
+        ctx.translate(src.width, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(src, 0, 0);
+      });
+    });
+
+    flipVBtn.addEventListener("click", () => {
+      transformWholeEditor((src, dst, ctx) => {
+        ctx.translate(0, src.height);
+        ctx.scale(1, -1);
+        ctx.drawImage(src, 0, 0);
+      });
+    });
+
+    drawSize.addEventListener("input", () => {
+      drawSizeVal.textContent = drawSize.value + "px";
+    });
+
+    function getCanvasPointFromEvent(e) {
+      const rect = editorMainCanvas.getBoundingClientRect();
+      const scaleX = editorMainCanvas.width / Math.max(1, rect.width);
+      const scaleY = editorMainCanvas.height / Math.max(1, rect.height);
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    editorMainCanvas.addEventListener("pointerdown", (e) => {
+      if (mode === "edit" && editTool === "draw") {
+        e.preventDefault();
+        editorMainCanvas.setPointerCapture(e.pointerId);
+        isDrawing = true;
+        lastDrawPt = getCanvasPointFromEvent(e);
+      } else {
+        selectedLayerId = null;
+        syncSelectedLayerPanel();
+        if (mode === "blur") renderBlurBoxesList();
+        renderEditLayersDom();
+      }
+    });
+
+    editorMainCanvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing || editTool !== "draw" || !lastDrawPt) return;
+      const pt = getCanvasPointFromEvent(e);
+      const ctx = editorMainCanvas.getContext("2d");
+      ctx.save();
+      ctx.strokeStyle = drawColor.value;
+      ctx.lineWidth = Math.max(1, parseInt(drawSize.value, 10) || 6);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(lastDrawPt.x, lastDrawPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      ctx.restore();
+      lastDrawPt = pt;
+    });
+
+    editorMainCanvas.addEventListener("pointerup", () => {
+      if (isDrawing) {
+        isDrawing = false;
+        lastDrawPt = null;
+        pushUndoState();
+      }
+    });
+
+    cornerRadiusRange.addEventListener("input", () => {
+      cornerRadiusVal.textContent = cornerRadiusRange.value + "px";
+    });
+
+    function drawRoundedClippedImage(srcCanvas, radiusPx) {
+      const w = srcCanvas.width;
+      const h = srcCanvas.height;
+      const r = Math.max(0, Math.min(Math.min(w, h) / 2, radiusPx));
+      const out = document.createElement("canvas");
+      out.width = w;
+      out.height = h;
+      const ctx = out.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(r, 0);
+      ctx.arcTo(w, 0, w, h, r);
+      ctx.arcTo(w, h, 0, h, r);
+      ctx.arcTo(0, h, 0, 0, r);
+      ctx.arcTo(0, 0, w, 0, r);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(srcCanvas, 0, 0, w, h);
+      ctx.restore();
+      return out;
+    }
+
+    applyCornersBtn.addEventListener("click", () => {
+      bakeLayersIntoCanvas();
+      const r = parseInt(cornerRadiusRange.value, 10) || 0;
+      const rounded = drawRoundedClippedImage(editorMainCanvas, r);
+      const ctx = editorMainCanvas.getContext("2d");
+      ctx.clearRect(0, 0, editorMainCanvas.width, editorMainCanvas.height);
+      ctx.drawImage(rounded, 0, 0);
+      pushUndoState();
+      statusMsg.textContent = `Smooth corners applied (${r}px)`;
+    });
+
+    resizeW.addEventListener("input", () => {
+      const w = parseInt(resizeW.value, 10);
+      if (maintainRatio.checked && w > 0 && activeRatio > 0) {
+        resizeH.value = Math.max(1, Math.round(w / activeRatio));
+      }
+      applyResizePreviewToAll();
+    });
+
+    resizeH.addEventListener("input", () => {
+      const h = parseInt(resizeH.value, 10);
+      if (maintainRatio.checked && h > 0 && activeRatio > 0) {
+        resizeW.value = Math.max(1, Math.round(h * activeRatio));
+      }
+      applyResizePreviewToAll();
+    });
+
+    function applyResizePreviewToAll() {
+      const reqW = parseInt(resizeW.value, 10);
+      const reqH = parseInt(resizeH.value, 10);
+      items.forEach((item) => {
+        const r = item.origW / item.origH;
+        if (reqW && reqH) {
+          item.outW = reqW;
+          item.outH = maintainRatio.checked ? Math.max(1, Math.round(reqW / r)) : reqH;
+        } else if (reqW) {
+          item.outW = reqW;
+          item.outH = maintainRatio.checked ? Math.max(1, Math.round(reqW / r)) : item.origH;
+        } else if (reqH) {
+          item.outH = reqH;
+          item.outW = maintainRatio.checked ? Math.max(1, Math.round(reqH * r)) : item.origW;
+        } else {
+          item.outW = item.origW;
+          item.outH = item.origH;
+        }
+      });
+      if (mode === "resize") renderGalleryCards();
+    }
+
+    function applyWatermarkToCanvas(cvs, opts) {
+      const ctx = cvs.getContext("2d");
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, Math.max(0.05, opts.alpha));
+
+      if (opts.type === "image" && opts.logoImg) {
+        const maxW = Math.max(16, Math.round(cvs.width * (opts.scalePct / 100)));
+        const maxH = Math.max(16, Math.round(cvs.height * 0.6));
+        const lw = opts.logoImg.naturalWidth || opts.logoImg.width || 100;
+        const lh = opts.logoImg.naturalHeight || opts.logoImg.height || 100;
+        const fitFactor = Math.min(maxW / lw, maxH / lh, 1);
+        const drawW = Math.max(16, Math.round(lw * fitFactor));
+        const drawH = Math.max(16, Math.round(lh * fitFactor));
+        const maxX = Math.max(0, cvs.width - drawW);
+        const maxY = Math.max(0, cvs.height - drawH);
+        const x = Math.round(opts.relX * maxX);
+        const y = Math.round(opts.relY * maxY);
+        ctx.drawImage(opts.logoImg, x, y, drawW, drawH);
+      } else {
+        const text = opts.text || "Watermark";
+        const scaledSize = Math.max(14, Math.round(opts.fontSize * (cvs.width / 800)));
+        ctx.font = `700 ${scaledSize}px system-ui, -apple-system, sans-serif`;
+        ctx.fillStyle = opts.colorHex;
+        ctx.shadowColor = "rgba(0, 0, 0, 0.6)";
+        ctx.shadowBlur = Math.max(3, Math.round(scaledSize * 0.12));
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 1;
+        ctx.textBaseline = "top";
+
+        const textW = ctx.measureText(text).width;
+        const textH = scaledSize * 1.15;
+        const maxX = Math.max(0, cvs.width - textW);
+        const maxY = Math.max(0, cvs.height - textH);
+        const x = Math.round(opts.relX * maxX);
+        const y = Math.round(opts.relY * maxY);
+        ctx.fillText(text, x, y);
+      }
+
+      ctx.restore();
+    }
+
+    function renderToCanvas(img, sx, sy, sw, sh, outW, outH, fillWhite) {
+      const cvs = document.createElement("canvas");
+      cvs.width = outW;
+      cvs.height = outH;
+      const ctx = cvs.getContext("2d");
+      if (fillWhite) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, outW, outH);
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+      return cvs;
+    }
+
+    function canvasToBlobAsync(cvs, mime, quality) {
+      return new Promise((res) => {
+        cvs.toBlob((b) => res(b), mime, mime === "image/png" ? undefined : quality);
+      });
+    }
+
+    async function smartCompressPng(item, maxDimLimit) {
+      let curW = item.origW;
+      let curH = item.origH;
+      if (maxDimLimit && (curW > maxDimLimit || curH > maxDimLimit)) {
+        const scale = Math.min(maxDimLimit / curW, maxDimLimit / curH);
+        curW = Math.max(1, Math.round(curW * scale));
+        curH = Math.max(1, Math.round(curH * scale));
+      }
+      const cvs = renderToCanvas(item.img, 0, 0, item.origW, item.origH, curW, curH, false);
+      const blob = await canvasToBlobAsync(cvs, "image/png");
+      cvs.width = 0;
+      cvs.height = 0;
+      return { blob, width: curW, height: curH };
+    }
+
+    async function smartCompressItem(item, reductionPct, mime, maxDimLimit) {
+      if (mime === "image/png") {
+        return smartCompressPng(item, maxDimLimit);
+      }
+
+      const desiredRatio = 1 - reductionPct / 100;
+      const targetMaxBytes = Math.max(1024, Math.floor(item.origSize * desiredRatio));
+      const fillWhite = mime === "image/jpeg";
+
+      let curW = item.origW;
+      let curH = item.origH;
+      if (maxDimLimit && (curW > maxDimLimit || curH > maxDimLimit)) {
+        const scale = Math.min(maxDimLimit / curW, maxDimLimit / curH);
+        curW = Math.max(1, Math.round(curW * scale));
+        curH = Math.max(1, Math.round(curH * scale));
+      }
+
+      const qualitySteps = reductionPct >= 82
+        ? [0.68, 0.58, 0.48, 0.38]
+        : reductionPct >= 72
+          ? [0.76, 0.66, 0.56, 0.46]
+          : [0.84, 0.75, 0.65, 0.55];
+
+      let bestBlob = null;
+      let bestW = curW;
+      let bestH = curH;
+
+      for (let stepScale = 1; stepScale >= 0.7; stepScale -= 0.15) {
+        const w = Math.max(1, Math.round(curW * stepScale));
+        const h = Math.max(1, Math.round(curH * stepScale));
+        const cvs = renderToCanvas(item.img, 0, 0, item.origW, item.origH, w, h, fillWhite);
+
+        for (const q of qualitySteps) {
+          const blob = await canvasToBlobAsync(cvs, mime, q);
+          if (!blob) continue;
+          if (!bestBlob || blob.size < bestBlob.size) {
+            bestBlob = blob;
+            bestW = w;
+            bestH = h;
+          }
+          if (blob.size <= targetMaxBytes) {
+            cvs.width = 0;
+            cvs.height = 0;
+            return { blob, width: w, height: h };
+          }
+        }
+
+        cvs.width = 0;
+        cvs.height = 0;
+        if (!maxDimLimit && stepScale === 1 && bestBlob && bestBlob.size <= targetMaxBytes * 1.15) {
+          break;
+        }
+      }
+
+      return { blob: bestBlob, width: bestW, height: bestH };
+    }
+
+    function dataUrlToBytes(dataUrl) {
+      const base64 = dataUrl.split(",")[1];
+      const bin = atob(base64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function buildMultiPagePdfBlob(pages) {
+      const encoder = new TextEncoder();
+      const chunks = [];
+      let byteOffset = 0;
+      const offsets = [0];
+
+      function pushStr(str) {
+        const arr = encoder.encode(str);
+        chunks.push(arr);
+        byteOffset += arr.length;
+      }
+
+      function pushBytes(arr) {
+        chunks.push(arr);
+        byteOffset += arr.length;
+      }
+
+      pushStr("%PDF-1.4\n");
+
+      const pageCount = pages.length;
+      const catalogObjNum = 1;
+      const pagesObjNum = 2;
+      const pageObjs = [];
+      for (let i = 0; i < pageCount; i++) {
+        const baseObj = 3 + i * 3;
+        pageObjs.push({
+          pageNum: baseObj,
+          contentNum: baseObj + 1,
+          imgNum: baseObj + 2,
+          w: pages[i].width,
+          h: pages[i].height,
+          jpegBytes: pages[i].jpegBytes
+        });
+      }
+
+      offsets.push(byteOffset);
+      pushStr(`${catalogObjNum} 0 obj\n<< /Type /Catalog /Pages ${pagesObjNum} 0 R >>\nendobj\n`);
+
+      const kidsStr = pageObjs.map((p) => `${p.pageNum} 0 R`).join(" ");
+      offsets.push(byteOffset);
+      pushStr(`${pagesObjNum} 0 obj\n<< /Type /Pages /Kids [ ${kidsStr} ] /Count ${pageCount} >>\nendobj\n`);
+
+      for (const p of pageObjs) {
+        const pdfW = Math.max(72, Math.round(p.w * 0.75));
+        const pdfH = Math.max(72, Math.round(p.h * 0.75));
+        const streamCmd = `q ${pdfW} 0 0 ${pdfH} 0 0 cm /Im0 Do Q\n`;
+        const streamBytes = encoder.encode(streamCmd);
+
+        offsets.push(byteOffset);
+        pushStr(
+          `${p.pageNum} 0 obj\n` +
+          `<< /Type /Page /Parent ${pagesObjNum} 0 R /MediaBox [0 0 ${pdfW} ${pdfH}] ` +
+          `/Resources << /XObject << /Im0 ${p.imgNum} 0 R >> >> /Contents ${p.contentNum} 0 R >>\nendobj\n`
+        );
+
+        offsets.push(byteOffset);
+        pushStr(`${p.contentNum} 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
+        pushBytes(streamBytes);
+        pushStr(`\nendstream\nendobj\n`);
+
+        offsets.push(byteOffset);
+        pushStr(
+          `${p.imgNum} 0 obj\n` +
+          `<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} ` +
+          `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpegBytes.length} >>\nstream\n`
+        );
+        pushBytes(p.jpegBytes);
+        pushStr(`\nendstream\nendobj\n`);
+      }
+
+      const xrefStart = byteOffset;
+      const totalObjs = offsets.length;
+      pushStr(`xref\n0 ${totalObjs}\n`);
+      pushStr("0000000000 65535 f \n");
+      for (let i = 1; i < totalObjs; i++) {
+        pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+      }
+      pushStr(`trailer\n<< /Size ${totalObjs} /Root ${catalogObjNum} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(chunks, { type: "application/pdf" });
+    }
+
+    actionBtn.addEventListener("click", async () => {
+      if (!items.length) return;
+      actionBtn.disabled = true;
+      zipAllBtn.disabled = true;
+      resetPdfResult();
+
+      if (isCanvasEditorMode(mode)) {
+        bakeLayersIntoCanvas();
+        const item = items[editIndex];
+        const blob = await canvasToBlobAsync(editorMainCanvas, "image/png", 0.92);
+        if (item.resultUrl) URL.revokeObjectURL(item.resultUrl);
+        const baseName = item.file.name.replace(/\.[^/.]+$/, "");
+        item.resultBlob = blob;
+        item.resultName = mode === "blur" ? `${baseName}-blurred.png` : `${baseName}-edited.png`;
+        item.resultUrl = URL.createObjectURL(blob);
+        item.outW = editorMainCanvas.width;
+        item.outH = editorMainCanvas.height;
+        item.status = "Done";
+
+        const updatedImg = new Image();
+        updatedImg.onload = () => {
+          item.img = updatedImg;
+          item.origW = updatedImg.naturalWidth || updatedImg.width;
+          item.origH = updatedImg.naturalHeight || updatedImg.height;
+          if (item.url) URL.revokeObjectURL(item.url);
+          item.url = item.resultUrl;
+        };
+        updatedImg.src = item.resultUrl;
+
+        const a = document.createElement("a");
+        a.href = item.resultUrl;
+        a.download = item.resultName;
+        a.click();
+
+        actionBtn.disabled = false;
+        statusMsg.textContent = `Saved & downloaded ${item.resultName}`;
+        return;
+      }
+
+      if (mode === "crop") {
+        galleryView.style.display = "grid";
+        cropStackView.style.display = "none";
+        renderGalleryCards();
+      } else if (mode === "watermark") {
+        watermarkGridView.style.display = "grid";
+        renderWatermarkGrid();
+      }
+
+      const isCompress = mode === "compress";
+      const isPdfMode = mode === "pdf";
+      const isWatermark = mode === "watermark";
+      const reductionPct = parseInt(targetReduction.value, 10) || 75;
+      const maxDimLimit = parseInt(maxDimInput.value, 10) || 0;
+
+      const mime = isPdfMode
+        ? "image/jpeg"
+        : isCompress
+          ? compressFormat.value
+          : isWatermark
+            ? "image/png"
+            : outFormat.value;
+      const ext = isPdfMode
+        ? "jpg"
+        : isCompress
+          ? compressFormat.options[compressFormat.selectedIndex].dataset.ext
+          : isWatermark
+            ? "png"
+            : outFormat.options[outFormat.selectedIndex].dataset.ext;
+
+      const imgW = Math.max(1, stackTopImg.clientWidth || 1);
+      const imgH = Math.max(1, stackTopImg.clientHeight || 1);
+      const nx = cropRect.x / imgW;
+      const ny = cropRect.y / imgH;
+      const nw = cropRect.w / imgW;
+      const nh = cropRect.h / imgH;
+
+      const reqW = parseInt(resizeW.value, 10);
+      const reqH = parseInt(resizeH.value, 10);
+      const pdfPages = [];
+      const chosenPdfQ = parseFloat(pdfQuality.value) || 0.92;
+
+      const wmOpts = {
+        type: wmMode.value,
+        text: wmText.value.trim() || "Watermark",
+        fontSize: parseInt(wmSize.value, 10) || 28,
+        colorHex: wmColor.value || "#ffffff",
+        logoImg: watermarkImg,
+        scalePct: parseInt(wmScale.value, 10) || 25,
+        alpha: (parseInt(wmOpacity.value, 10) || 75) / 100,
+        relX: wmRel.x,
+        relY: wmRel.y
+      };
+
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        item.status = isCompress ? "Compressing..." : isWatermark ? "Watermarking..." : "Converting...";
+        if (item._badge) {
+          item._badge.className = "thumb-badge loading";
+          item._badge.textContent = item.status;
+        }
+        statusMsg.textContent = `Processing ${i + 1} / ${items.length}...`;
+
+        let blob;
+        let targetW;
+        let targetH;
+
+        if (isCompress) {
+          const comp = await smartCompressItem(item, reductionPct, mime, maxDimLimit);
+          blob = comp.blob;
+          targetW = comp.width;
+          targetH = comp.height;
+        } else {
+          let sx = 0, sy = 0, sw = item.origW, sh = item.origH;
+          if (mode === "crop") {
+            sx = Math.max(0, Math.min(item.origW - 1, Math.round(nx * item.origW)));
+            sy = Math.max(0, Math.min(item.origH - 1, Math.round(ny * item.origH)));
+            sw = Math.max(1, Math.min(item.origW - sx, Math.round(nw * item.origW)));
+            sh = Math.max(1, Math.min(item.origH - sy, Math.round(nh * item.origH)));
+          }
+
+          targetW = sw;
+          targetH = sh;
+          if (mode === "resize") {
+            const r = item.origW / item.origH;
+            if (reqW && reqH) {
+              targetW = reqW;
+              targetH = maintainRatio.checked ? Math.max(1, Math.round(reqW / r)) : reqH;
+            } else if (reqW) {
+              targetW = reqW;
+              targetH = maintainRatio.checked ? Math.max(1, Math.round(reqW / r)) : item.origH;
+            } else if (reqH) {
+              targetH = reqH;
+              targetW = maintainRatio.checked ? Math.max(1, Math.round(reqH * r)) : item.origW;
+            }
+          }
+
+          let cvs = renderToCanvas(item.img, sx, sy, sw, sh, targetW, targetH, mime === "image/jpeg");
+          if (isWatermark) {
+            applyWatermarkToCanvas(cvs, wmOpts);
+          }
+          if (isPdfMode) {
+            const jpegDataUrl = cvs.toDataURL("image/jpeg", chosenPdfQ);
+            pdfPages.push({
+              width: targetW,
+              height: targetH,
+              jpegBytes: dataUrlToBytes(jpegDataUrl)
+            });
+          }
+          blob = await canvasToBlobAsync(cvs, mime, isPdfMode ? chosenPdfQ : 0.92);
+          cvs.width = 0;
+          cvs.height = 0;
+        }
+
+        if (item.resultUrl) URL.revokeObjectURL(item.resultUrl);
+        const baseName = item.file.name.replace(/\.[^/.]+$/, "");
+        item.resultBlob = blob;
+        item.resultName = isWatermark
+          ? `${baseName}-watermarked.${ext}`
+          : `${baseName}.${ext}`;
+        item.resultUrl = URL.createObjectURL(blob);
+        item.outW = targetW;
+        item.outH = targetH;
+        item.status = "Done";
+
+        if (item._badge) {
+          item._badge.className = "thumb-badge done";
+          item._badge.textContent = "Done";
+        }
+        if (item._meta) {
+          item._meta.innerHTML = formatItemMeta(item);
+        }
+        if (item._dlBtn) {
+          item._dlBtn.disabled = false;
+        }
+        if (item._cvs) {
+          drawThumbCanvas(item, item._cvs);
+        }
+        if (item._wmBaseImg) {
+          item._wmBaseImg.src = item.resultUrl;
+        }
+      }
+
+      if (isPdfMode && pdfPages.length > 0) {
+        generatedPdfBlob = buildMultiPagePdfBlob(pdfPages);
+        generatedPdfUrl = URL.createObjectURL(generatedPdfBlob);
+        pdfDlBtn.style.display = "block";
+      }
+
+      actionBtn.disabled = false;
+      zipAllBtn.disabled = isPdfMode || items.length <= 1;
+      statusMsg.textContent = "Done";
+    });
+
+    pdfDlBtn.addEventListener("click", () => {
+      if (!generatedPdfUrl) return;
+      const a = document.createElement("a");
+      a.href = generatedPdfUrl;
+      a.download = "images-converted.pdf";
+      a.click();
+    });
+
+    zipAllBtn.addEventListener("click", async () => {
+      const ready = items.filter((it) => it.resultBlob);
+      if (!ready.length) return;
+      zipAllBtn.disabled = true;
+      statusMsg.textContent = "Preparing ZIP...";
+      const zip = new JSZip();
+      for (const it of ready) {
+        zip.file(it.resultName, it.resultBlob);
+      }
+      const content = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(content);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "images-output.zip";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      zipAllBtn.disabled = false;
+      statusMsg.textContent = "Done — ZIP downloaded";
+    });
+
+    clearAllBtn.addEventListener("click", () => {
+      items.forEach((it) => {
+        URL.revokeObjectURL(it.url);
+        if (it.resultUrl) URL.revokeObjectURL(it.resultUrl);
+      });
+      items = [];
+      editLayers = [];
+      selectedLayerId = null;
+      syncSelectedLayerPanel();
+      renderBlurBoxesList();
+      renderEditLayersDom();
+      resetPdfResult();
+      galleryView.innerHTML = "";
+      watermarkGridView.innerHTML = "";
+      editShellView.style.display = "none";
+      editImageSelector.style.display = "none";
+      workspace.style.display = "none";
+      dropzone.style.display = "block";
+      zipAllBtn.disabled = true;
+      statusMsg.textContent = "";
+    });
+  </script>
+</body>
+</html>
